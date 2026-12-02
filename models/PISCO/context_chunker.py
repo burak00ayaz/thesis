@@ -166,5 +166,5 @@ def get_context_chunks_word_aware(text: str, chunk_size=128) -> list[str]:
 
     return chunks
 
-def get_context_chunks(context: str) -> list[str]:
-    return get_context_chunks_sentence_aware(context, chunk_size=CHUNK_SIZE)
+def get_context_chunks(context: str, chunk_size: int = CHUNK_SIZE) -> list[str]:
+    return get_context_chunks_sentence_aware(context, chunk_size=chunk_size)
