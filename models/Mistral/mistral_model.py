@@ -17,6 +17,7 @@ class MistralModel(ModelAbstract):
         self.model.eval()
 
     def answer_question(self, question: str, context: list[str], max_new_tokens: int = 128) -> str:
+        assert len(context) == 1
         context = " ".join(context)
         prompt = f"""
 Extract relevant information from provided documents and answer the question as briefly as possible.
