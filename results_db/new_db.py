@@ -7,11 +7,24 @@ from typing import Union, Optional, List
 
 
 class ExperimentResultsDatabase:
-    def __init__(self, path: Union[str, Path]):
+    def __init__(
+        self, path: Union[str, Path], *, create_new: bool = False,
+        read_only: bool = False, open_existing: bool = False,
+    ):
+        if create_new and (read_only or open_existing):
+            raise ValueError("A new results database requires a writable new path")
         self.path = Path(path)
+        self.read_only = read_only
+        self.open_existing = open_existing
+        if read_only or open_existing:
+            return
+
         self.path.parent.mkdir(parents=True, exist_ok=True)
 
-        with closing(sqlite3.connect(self.path)) as conn, conn:
+        if create_new:
+            self.path.touch(exist_ok=False)
+
+        with closing(self._connect()) as conn, conn:
             conn.execute("""
                 CREATE TABLE IF NOT EXISTS experiment_results (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -55,6 +68,12 @@ class ExperimentResultsDatabase:
                 )
             """)
 
+    def _connect(self):
+        if self.read_only or self.open_existing:
+            mode = "ro" if self.read_only else "rw"
+            return sqlite3.connect(f"{self.path.resolve().as_uri()}?mode={mode}", uri=True)
+        return sqlite3.connect(self.path)
+
     def save_entry(self, entry: dict) -> int:
         """
         Insert a single experiment result.
@@ -87,7 +106,7 @@ class ExperimentResultsDatabase:
             ),
         }
 
-        with closing(sqlite3.connect(self.path)) as conn, conn:
+        with closing(self._connect()) as conn, conn:
             cursor = conn.execute("""
                 INSERT INTO experiment_results (
                     ds_id,
@@ -139,7 +158,7 @@ class ExperimentResultsDatabase:
     def get_entry(self, result_id: int) -> Optional[dict]:
         """Retrieve a single result by its database ID."""
 
-        with closing(sqlite3.connect(self.path)) as conn:
+        with closing(self._connect()) as conn:
             conn.row_factory = sqlite3.Row
 
             row = conn.execute("""
@@ -156,7 +175,7 @@ class ExperimentResultsDatabase:
     def get_all_entries(self) -> List[dict]:
         """Retrieve all experiment results in insertion order."""
 
-        with closing(sqlite3.connect(self.path)) as conn:
+        with closing(self._connect()) as conn:
             conn.row_factory = sqlite3.Row
 
             rows = conn.execute("""
@@ -173,7 +192,7 @@ class ExperimentResultsDatabase:
     def count_entries(self) -> int:
         """Return the number of stored experiment results."""
 
-        with closing(sqlite3.connect(self.path)) as conn:
+        with closing(self._connect()) as conn:
             return conn.execute("""
                 SELECT COUNT(*)
                 FROM experiment_results

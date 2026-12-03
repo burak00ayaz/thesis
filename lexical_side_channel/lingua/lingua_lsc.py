@@ -3,8 +3,11 @@ from lexical_side_channel.lsc import LexicalSideChannelMethod
 
 rates = [0.8, 0.5, 0.33, 0.25, 0.2, 0.1]
 
+DEFAULT_RETENTION_RATE = 0.25
+
+
 class LinguaLSC(LexicalSideChannelMethod):
-    def __init__(self, rate: float = 0.25):
+    def __init__(self, rate: float = DEFAULT_RETENTION_RATE):
         if not 0 < rate <= 1:
             raise ValueError("Lingua retention rate must be greater than 0 and at most 1")
 

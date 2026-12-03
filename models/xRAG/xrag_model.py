@@ -168,8 +168,7 @@ class xRAGModel(ModelAbstract):
 
         answers = []
 
-        for i, triplet in enumerate(triplets):
-            print(f"Processing question {i+1}/{len(triplets)}: {triplet.question_id}")
+        for completed, triplet in enumerate(triplets, start=1):
             embedding_path = self._embedding_path(triplet)
 
             if not embedding_path.exists():
@@ -254,6 +253,7 @@ class xRAGModel(ModelAbstract):
             ).strip()
 
             answers.append(answer)
+            print(f"Inference completed {completed}/{len(triplets)} (question {triplet.question_id})", flush=True)
 
         self._unload_model(model)
         self._remove_temp_files()
