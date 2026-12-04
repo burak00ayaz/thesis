@@ -12,7 +12,7 @@ from entity_benchmark.db import (
 from lexical_side_channel.lsc import LexicalSideChannelBaseline, get_lexical_side_channel_method
 from metrics.exact_match import compute_exact_match
 from models.model import Model, get_model
-from parser import BenchmarkExperiment, ContextMode, parse_args
+from parser import BenchmarkExperiment, ContextMode, QidPolicy, parse_args
 from results_db.benchmark_paths import benchmark_results_path
 from results_db.new_db import ExperimentResultsDatabase
 
@@ -23,29 +23,34 @@ def main():
     dataset = args.dataset
     benchmark_dir = Path("entity_benchmark")
     if args.experiment == BenchmarkExperiment.ENTITY_CENTRIC:
-        db = ValidatedBenchmarkDatabase(benchmark_dir / f"{dataset}_entity_benchmark_apple_validated.sqlite", read_only=True)
+        suffix = "not_enforced" if args.qid_policy == QidPolicy.NOT_ENFORCED else "validated"
+        db = ValidatedBenchmarkDatabase(
+            benchmark_dir / f"{dataset}_entity_benchmark_apple_{suffix}.sqlite", read_only=True
+        )
     elif args.experiment == BenchmarkExperiment.POPULARITY_SUBSTITUTION:
         db = PopSubstitutedBenchmarkDatabase(benchmark_dir / "substitution" / f"{dataset}_pop_substituted.sqlite", read_only=True)
     else:
         db = ImaginarySubstitutedBenchmarkDatabase(benchmark_dir / "substitution" / f"{dataset}_imaginary_substituted.sqlite", read_only=True)
 
-    side_channel_metadata = {}
+    run_metadata = {}
+    if args.qid_policy == QidPolicy.NOT_ENFORCED:
+        run_metadata["qid_policy"] = args.qid_policy.value
     if args.context_mode == ContextMode.SIDE_CHANNEL_ONLY:
-        side_channel_metadata["context_mode"] = args.context_mode.value
+        run_metadata["context_mode"] = args.context_mode.value
     rate = args.side_channel_rate
     if args.side_channel is not None:
-        side_channel_metadata["lexical_side_channel_method"] = args.side_channel.value
+        run_metadata["lexical_side_channel_method"] = args.side_channel.value
         if args.side_channel == LexicalSideChannelBaseline.LINGUA_LSC:
             from lexical_side_channel.lingua.lingua_lsc import DEFAULT_RETENTION_RATE
 
             if rate is None:
                 rate = DEFAULT_RETENTION_RATE
-            side_channel_metadata["lexical_side_channel_rate"] = rate
+            run_metadata["lexical_side_channel_rate"] = rate
 
     output_path = args.output_db or (
         benchmark_results_path(
             dataset, model_enum, args.experiment, args.side_channel, rate,
-            context_mode=args.context_mode,
+            context_mode=args.context_mode, qid_policy=args.qid_policy,
         )
     )
     run_keys = set()
@@ -68,7 +73,8 @@ def main():
                 saved["ds_id"] != dataset
                 or saved["model"] != model_enum.value
                 or saved_experiment != args.experiment
-                or metadata.get("lexical_side_channel_method") != side_channel_metadata.get("lexical_side_channel_method")
+                or metadata.get("qid_policy", QidPolicy.ENFORCED.value) != args.qid_policy.value
+                or metadata.get("lexical_side_channel_method") != run_metadata.get("lexical_side_channel_method")
                 or metadata.get("lexical_side_channel_rate") != rate
                 or metadata.get("context_mode", ContextMode.PASSAGE.value) != args.context_mode.value
             ):
@@ -98,7 +104,7 @@ def main():
             continue
 
         question_id = source_question_id
-        experiment_specific = dict(side_channel_metadata)
+        experiment_specific = dict(run_metadata)
         popularity_bin = entry.get("bin")
         if args.experiment == BenchmarkExperiment.ENTITY_CENTRIC:
             context = entry["ds_context"]

@@ -93,3 +93,16 @@ Run all available baselines with `.venv/bin/python run_evaluation.py`. Use the s
 For a custom output file, pass its path with `--results-db` and specify the model, dataset, and experiment. Evaluation opens results read-only. For substitution runs, it reports original accuracy on matching question IDs when entity-centric results exist for the same configuration.
 
 Use `--limit N` to evaluate the first N saved rows in insertion order, per results database. The limit applies before grouping by answer type or popularity bin. Omit it to evaluate all saved rows.
+
+### Entity-centric benchmark without QID enforcement
+
+Use `--experiment entity-centric-benchmark --qid-policy not-enforced` to select the corresponding `*_entity_benchmark_apple_not_enforced.sqlite` dataset. The default policy is `enforced`. Results for the new variant go under `results/<dataset>/qid_not_enforced/`, with the usual baseline and side-channel subfolders.
+
+```bash
+.venv/bin/python run_benchmark.py \
+  --model pisco --dataset nq --experiment entity-centric-benchmark --qid-policy not-enforced
+.venv/bin/python run_evaluation.py \
+  --model pisco --dataset nq --experiment entity-centric-benchmark --qid-policy not-enforced
+```
+
+The evaluator reports accuracy by answer type and splits person, organization, and location answers by QID availability.

@@ -11,6 +11,11 @@ class ContextMode(Enum):
     SIDE_CHANNEL_ONLY = "side-channel-only"
 
 
+class QidPolicy(Enum):
+    ENFORCED = "enforced"
+    NOT_ENFORCED = "not-enforced"
+
+
 class BenchmarkExperiment(Enum):
     ENTITY_CENTRIC = "entity-centric-benchmark"
     POPULARITY_SUBSTITUTION = "popularity-substitution-benchmark"
@@ -31,6 +36,11 @@ def parse_args(argv: list[str] | None = None, *, evaluation: bool = False):
         choices=[experiment.value for experiment in BenchmarkExperiment],
         default=None if evaluation else BenchmarkExperiment.IMAGINARY_SUBSTITUTION.value,
         help="Benchmark to run.",
+    )
+    parser.add_argument(
+        "--qid-policy", choices=[policy.value for policy in QidPolicy],
+        default=QidPolicy.ENFORCED.value,
+        help="Select the QID policy for the entity-centric benchmark.",
     )
     parser.add_argument(
         "--side-channel", "--side-channel-method",
@@ -63,6 +73,12 @@ def parse_args(argv: list[str] | None = None, *, evaluation: bool = False):
             help="Resume an existing results database and skip saved entries.",
         )
     args = parser.parse_args(argv)
+    args.qid_policy = QidPolicy(args.qid_policy)
+    if args.qid_policy == QidPolicy.NOT_ENFORCED:
+        if args.experiment not in (None, BenchmarkExperiment.ENTITY_CENTRIC.value):
+            parser.error("--qid-policy not-enforced requires the entity-centric benchmark")
+        if args.experiment is None:
+            args.experiment = BenchmarkExperiment.ENTITY_CENTRIC.value
     if evaluation:
         if args.results_db and not all((args.model, args.dataset, args.experiment)):
             parser.error("--results-db requires --model, --dataset, and --experiment")
