@@ -35,7 +35,7 @@ def main():
     run_metadata = {}
     if args.qid_policy == QidPolicy.NOT_ENFORCED:
         run_metadata["qid_policy"] = args.qid_policy.value
-    if args.context_mode == ContextMode.SIDE_CHANNEL_ONLY:
+    if args.context_mode != ContextMode.PASSAGE:
         run_metadata["context_mode"] = args.context_mode.value
     rate = args.side_channel_rate
     if args.side_channel is not None:
@@ -125,7 +125,9 @@ def main():
             continue
         print(f"Preparing entry {i}/{len(entries)}")
 
-        if model_enum == Model.PISCO:
+        if args.context_mode == ContextMode.CLOSED_BOOK:
+            context = []
+        elif model_enum == Model.PISCO:
             context = get_context_chunks(context, chunk_size=128)
         elif model_enum == Model.XRAG:
             context = get_context_chunks(context, chunk_size=175)

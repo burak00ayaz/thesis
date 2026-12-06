@@ -18,7 +18,9 @@ def benchmark_results_path(
         if side_channel == LexicalSideChannelBaseline.LINGUA_LSC:
             directory /= f"rate_{DEFAULT_RETENTION_RATE if rate is None else rate}"
 
-    if context_mode == ContextMode.SIDE_CHANNEL_ONLY:
+    if context_mode == ContextMode.CLOSED_BOOK:
+        directory = dataset_dir / "closed_book"
+    elif context_mode == ContextMode.SIDE_CHANNEL_ONLY:
         directory /= "side_channel_only"
 
     experiment_name = experiment.value.replace("-", "_")

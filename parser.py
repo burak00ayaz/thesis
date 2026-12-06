@@ -9,6 +9,7 @@ from models.model import Model
 class ContextMode(Enum):
     PASSAGE = "passage"
     SIDE_CHANNEL_ONLY = "side-channel-only"
+    CLOSED_BOOK = "closed-book"
 
 
 class QidPolicy(Enum):
@@ -50,7 +51,7 @@ def parse_args(argv: list[str] | None = None, *, evaluation: bool = False):
     parser.add_argument(
         "--context-mode", choices=[mode.value for mode in ContextMode],
         default=ContextMode.PASSAGE.value,
-        help="Use the passage as context, or use only the side channel with Mistral.",
+        help="Use the passage, only the side channel (Mistral), or no context (Mistral).",
     )
     parser.add_argument(
         "--side-channel-rate", type=float,
@@ -94,8 +95,11 @@ def parse_args(argv: list[str] | None = None, *, evaluation: bool = False):
     if args.context_mode == ContextMode.SIDE_CHANNEL_ONLY:
         if args.side_channel == "none":
             parser.error("--context-mode side-channel-only requires a side channel")
+    if args.context_mode == ContextMode.CLOSED_BOOK and args.side_channel != "none":
+        parser.error("--context-mode closed-book requires --side-channel none")
+    if args.context_mode in (ContextMode.SIDE_CHANNEL_ONLY, ContextMode.CLOSED_BOOK):
         if args.model not in (None, Model.MISTRAL.value):
-            parser.error("--context-mode side-channel-only requires --model mistral")
+            parser.error(f"--context-mode {args.context_mode.value} requires --model mistral")
         args.model = Model.MISTRAL.value
 
     args.model = Model(args.model) if args.model else None

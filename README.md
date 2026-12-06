@@ -14,7 +14,7 @@ Run the benchmark from the repository root with the project environment. Use the
 | `--dataset` | `squad`, `nq` | `squad` |
 | `--experiment` or `--experiment-name` | `entity-centric-benchmark`, `popularity-substitution-benchmark`, `imaginary-substitution-benchmark` | `imaginary-substitution-benchmark` |
 | `--side-channel` or `--side-channel-method` | `none`, `spacy_lsc`, `gliner_lsc`, `lingua_lsc` | `none` |
-| `--context-mode` | `passage`, `side-channel-only` | `passage` |
+| `--context-mode` | `passage`, `side-channel-only`, `closed-book` | `passage` |
 | `--side-channel-rate` | A fraction greater than 0 and at most 1, only with `lingua_lsc` | `0.25` when Lingua is selected |
 | `--limit` | Positive integer | All eligible entries |
 | `--output-db` | Path to the SQLite results file | Generated path under `results/<dataset>/` |
@@ -66,6 +66,15 @@ Run Mistral with only LLMLingua-2 text as context. The source passage is used to
 .venv/bin/python run_benchmark.py \
   --model mistral --dataset nq --experiment popularity-substitution-benchmark \
   --side-channel lingua_lsc --side-channel-rate 0.2 --context-mode side-channel-only
+```
+
+Run a closed-book benchmark with Mistral. Mistral receives the benchmark question and a brief answer instruction. Closed-book mode requires `--side-channel none` (the default) and saves results under `results/nq/closed_book/` or `results/squad/closed_book/`.
+
+```bash
+.venv/bin/python run_benchmark.py \
+  --model mistral --dataset nq --experiment entity-centric-benchmark --context-mode closed-book
+.venv/bin/python run_evaluation.py \
+  --dataset nq --experiment entity-centric-benchmark --context-mode closed-book
 ```
 
 ## Results
