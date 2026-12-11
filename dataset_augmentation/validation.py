@@ -2,7 +2,6 @@ import json
 import re
 from collections import defaultdict
 
-from dataset_augmentation.prompts import SUPPORTED_ENTITY_TYPES
 from dataset_augmentation.substitution import alias_pattern
 
 
@@ -67,8 +66,6 @@ def validate_extraction(
         if entity_id in entity_ids:
             raise ValueError(f"Duplicate entity ID {entity_id!r}.")
         entity_ids.add(entity_id)
-        if entity["entity_type"] not in SUPPORTED_ENTITY_TYPES:
-            raise ValueError(f"Entity {entity_id!r} has unsupported type {entity['entity_type']!r}.")
         aliases = entity.get("original_aliases")
         if not isinstance(aliases, list) or not aliases:
             raise ValueError(f"Entity {entity_id!r} needs a nonempty original_aliases list.")

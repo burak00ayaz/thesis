@@ -5,29 +5,6 @@ import json
 
 VALUE_TYPES = frozenset({"date", "time", "duration", "quantity", "percentage", "money", "ordinal"})
 
-SUPPORTED_ENTITY_TYPES = {
-    "person": "Named real or fictional people and characters.",
-    "organization": "Companies, institutions, agencies, and organizations.",
-    "country": "Countries and sovereign states.",
-    "city": "Cities, towns, and municipalities.",
-    "location": "Other named geographical locations.",
-    "nationality": "Nationalities and named population groups.",
-    "language": "Named languages.",
-    "event": "Named historical, cultural, or sporting events.",
-    "work": "Named books, films, television series, and other works.",
-    "product": "Named products, technologies, and brands.",
-    "facility": "Named buildings, monuments, and infrastructure.",
-    "award": "Named awards, prizes, and decorations.",
-    "date": "Dates, years, and calendar expressions.",
-    "time": "Explicit times of day.",
-    "duration": "Explicit temporal durations.",
-    "quantity": "Numerical values, counts, and measurements.",
-    "percentage": "Percentages and proportional values.",
-    "money": "Monetary amounts.",
-    "ordinal": "Explicit numerical ranks and ordinals.",
-}
-
-
 PURPOSE = """\
 You are constructing a reading comprehension benchmark. Generate fictional replacements
 so readers must rely on the rewritten passage instead of recalling world knowledge.
@@ -68,7 +45,7 @@ equivalent numerical or temporal expressions as applicable. Include an article w
 its grammatical use depends on the name. Copy each alias exactly as it appears in the
 triplet, including capitalization, punctuation, and whitespace.
 
-Choose the most appropriate supported type and prefer the most complete surface form
+Use a broad label for "entity_type" and prefer the most complete surface form
 as the canonical name. Describe each entity briefly using only the supplied triplet.
 
 Substitution uses global string replacements, giving longer, enclosing aliases
@@ -104,14 +81,8 @@ def build_entity_extraction_prompt(
     question: str,
     context: str,
     answers: list[str],
-    supported_entity_types: dict[str, str] | None = None,
 ) -> str:
-    if supported_entity_types is None:
-        supported_entity_types = SUPPORTED_ENTITY_TYPES
-    data = {
-        "supported_entity_types": supported_entity_types,
-        "triplet": {"context": context, "question": question, "answers": answers},
-    }
+    data = {"triplet": {"context": context, "question": question, "answers": answers}}
     return _render_prompt(EXTRACTION_TASK, data)
 
 
