@@ -72,7 +72,7 @@ MAPPING_QUESTIONS = {
             "Different surface forms of the same fictional entity "
             "are allowed. Complete enclosing entity mentions take "
             "precedence over nested mentions. Do not require every "
-            "replacement to equal imaginary_name. Evaluate the "
+            "replacement to equal fictional_name. Evaluate the "
             "consistency of mapped entities independently of whether "
             "all eligible entities were identified. Ignore unrelated "
             "metadata defects that do not affect entity resolution "
@@ -160,7 +160,7 @@ def prepare_entities_for_verification(
         {
             "id": entity["id"],
             "original_aliases": entity["original_aliases"],
-            "imaginary_name": entity["imaginary_name"],
+            "fictional_name": entity["fictional_name"],
             "alias_replacements": entity["alias_replacements"],
             "entity_type": entity["entity_type"],
             "occurrences": entity["occurrences"],

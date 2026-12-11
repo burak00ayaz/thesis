@@ -77,14 +77,14 @@ surface form would require different replacements in different occurrences or mu
 left unchanged in some occurrences.
 
 Assign a unique ID to each entity. Give each entity a canonical fictional name or
-replacement value in "imaginary_name". Include exactly one nonempty replacement for every
+replacement value in "fictional_name". Include exactly one nonempty replacement for every
 original alias, using its exact spelling as the key. Use an empty "entities" list
 when no eligible entities are present.
 
 Return this JSON structure:
 {"ambiguous":false,"entities":[{"id":"e1","canonical_name":"Albert Einstein",
 "entity_type":"person","description":"The physicist mentioned in the passage.",
-"original_aliases":["Albert Einstein","Einstein"],"imaginary_name":"Daren Feldmann",
+"original_aliases":["Albert Einstein","Einstein"],"fictional_name":"Daren Feldmann",
 "alias_replacements":{"Albert Einstein":"Daren Feldmann","Einstein":"Feldmann"}}]}
 """
 
@@ -96,7 +96,7 @@ Use the accepted and unchecked mappings as context for consistency and omit thos
 mappings from your response.
 
 Return this JSON structure:
-{"entities":[{"id":"e1","imaginary_name":"Daren Feldmann",
+{"entities":[{"id":"e1","fictional_name":"Daren Feldmann",
 "alias_replacements":{"Albert Einstein":"Daren Feldmann","Einstein":"Feldmann"}}]}
 """
 

@@ -28,7 +28,7 @@ from open_router.api import MODEL, send_request
 
 ROOT = Path(__file__).resolve().parents[1]
 TRIPLET_FIELDS = ("context", "question", "answers")
-MAPPING_FIELDS = ("id", "imaginary_name", "alias_replacements")
+MAPPING_FIELDS = ("id", "fictional_name", "alias_replacements")
 
 
 def request_attempt(prompt, model, stage, attempts):

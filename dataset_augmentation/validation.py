@@ -121,7 +121,7 @@ def resolve_alias(alias, entity_id, fields, require_mappings):
 
 def validate_mapping(mapping, aliases):
     entity_id = mapping["id"]
-    name = mapping.get("imaginary_name")
+    name = mapping.get("fictional_name")
     if not isinstance(name, str) or not name.strip():
         raise ValueError(f"Expected a nonempty imaginary name for {entity_id}.")
     replacements = mapping.get("alias_replacements")
@@ -146,7 +146,7 @@ def parse_mappings(response, expected_entities):
         validate_mapping(entity, expected_entities[entity_id]["original_aliases"])
         mappings[entity_id] = {
             "id": entity_id,
-            "imaginary_name": entity["imaginary_name"],
+            "fictional_name": entity["fictional_name"],
             "alias_replacements": entity["alias_replacements"],
         }
     if mappings.keys() != expected_entities.keys():

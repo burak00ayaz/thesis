@@ -38,11 +38,11 @@ def verify_novelties(inventory, mappings, label_index):
     """Reject generated canonical names that exactly match a Wikidata label."""
     results = {}
     for key, mapping in mappings.items():
-        name = mapping["imaginary_name"]
+        name = mapping["fictional_name"]
         is_value = inventory[key]["entity_type"] in VALUE_TYPES
         qids = label_index.get(name, ()) if not is_value else ()
         result = {
-            "imaginary_name": name,
+            "fictional_name": name,
             "queried_forms": [] if is_value else [name],
             "candidates": [{"qid": qid, "label": name} for qid in qids],
             "status": "not_applicable" if is_value else "accepted",
