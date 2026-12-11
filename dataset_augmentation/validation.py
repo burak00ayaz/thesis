@@ -48,8 +48,8 @@ def validate_extraction(
     require_mappings: bool = False,
 ) -> None:
     """Resolve alias whitespace to the source spelling and validate the extraction."""
-    if not isinstance(payload, dict) or type(payload.get("ambiguous")) is not bool:
-        raise ValueError("Expected an object with a boolean ambiguous field.")
+    if not isinstance(payload, dict):
+        raise ValueError("Expected an object with an entities list.")
     entities = payload.get("entities")
     if not isinstance(entities, list):
         raise ValueError("Expected an entities list.")
@@ -92,8 +92,6 @@ def validate_extraction(
     conflicts = find_ambiguous_aliases(entities)
     if conflicts:
         raise ValueError(f"Aliases assigned to multiple entities: {conflicts!r}.")
-    if payload["ambiguous"]:
-        raise ValueError("The model marked the extraction as ambiguous.")
 
 
 def resolve_alias(alias, entity_id, fields, require_mappings):

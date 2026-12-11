@@ -72,9 +72,8 @@ Choose the most appropriate supported type and prefer the most complete surface 
 as the canonical name. Describe each entity briefly using only the supplied triplet.
 
 Substitution uses global string replacements, giving longer, enclosing aliases
-precedence. Keep distinct referents separate and set "ambiguous" to true if the same
-surface form would require different replacements in different occurrences or must be
-left unchanged in some occurrences.
+precedence. Keep distinct referents separate. Use an alias only when its replacement
+is valid at every occurrence to which it applies.
 
 Assign a unique ID to each entity. Give each entity a canonical fictional name or
 replacement value in "fictional_name". Include exactly one nonempty replacement for every
@@ -82,7 +81,7 @@ original alias, using its exact spelling as the key. Use an empty "entities" lis
 when no eligible entities are present.
 
 Return this JSON structure:
-{"ambiguous":false,"entities":[{"id":"e1","canonical_name":"Albert Einstein",
+{"entities":[{"id":"e1","canonical_name":"Albert Einstein",
 "entity_type":"person","description":"The physicist mentioned in the passage.",
 "original_aliases":["Albert Einstein","Einstein"],"fictional_name":"Daren Feldmann",
 "alias_replacements":{"Albert Einstein":"Daren Feldmann","Einstein":"Feldmann"}}]}
