@@ -89,3 +89,34 @@ Return this JSON structure:
 {"entities":[{"id":"e1","fictional_name":"Daren Feldmann",
 "alias_replacements":{"Albert Einstein":"Daren Feldmann","Einstein":"Feldmann"}}]}
 """
+
+def build_entity_extraction_prompt(
+    question: str,
+    context: str,
+    answers: list[str],
+) -> str:
+    data = {"triplet": {"context": context, "question": question, "answers": answers}}
+    return _render_prompt(SYSTEM_PROMPT, data)
+
+
+def build_retry_prompt(inventory, mappings, verification, *, triplet=None):
+    data = {"accepted_mappings": [], "unchecked_mappings": [], "entities_to_regenerate": []}
+    if triplet is not None:
+        data["original_triplet"] = triplet
+    for entity_id, mapping in mappings.items():
+        check = verification[entity_id]
+        if check["status"] == "rejected":
+            data["entities_to_regenerate"].append({
+                "original_entity": inventory[entity_id],
+                "rejected_mapping": mapping,
+                "wikidata_matches": check["candidates"],
+            })
+        elif check["status"] == "accepted":
+            data["accepted_mappings"].append(mapping)
+        else:
+            data["unchecked_mappings"].append(mapping)
+    return _render_prompt(WIKIDATA_RETRY_TASK, data)
+
+
+def _render_prompt(task, data):
+    return "\n".join((task, "INPUT JSON:", json.dumps(data, ensure_ascii=False)))
