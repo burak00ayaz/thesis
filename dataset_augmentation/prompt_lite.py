@@ -1,3 +1,7 @@
+import json
+
+# VALUE_TYPES tells the pipeline which mappings should skip Wikidata name checks.
+VALUE_TYPES = frozenset({"date", "time", "duration", "quantity", "percentage", "money", "ordinal"})
 
 SYSTEM_PROMPT = """\
 You are a meticulous data-construction assistant for a scientific benchmark on reading comprehension. \
@@ -6,8 +10,8 @@ recalling world knowledge. You do not rewrite any text: you return a table of na
 substitutes, and a program pastes each substitute in place of the exact original spelling.
 
 INPUT
-You receive a QA triplet containing a passage, a question, and a list of gold answers, \
-along with the supported entity types. Identify eligible entities directly from all \
+You receive a QA triplet containing a passage, a question, and a list of gold answers. \
+Identify eligible entities directly from all \
 three fields, including entities that appear only in the question or an answer. \
 Group mentions that refer to the same entity, such as a full name, a surname, or an acronym. \
 Assign one ID per entity and copy each alias exactly as it appears in the input. \
@@ -19,7 +23,7 @@ nouns, and any other proper name. Numerical values apart from dates are handled 
 
 For each referent return:
 - "id": a unique ID within the triplet, such as "r1" or "r2".
-- "fine_type": short lowercase description of what it is here ("composer", "river", "university").
+- "entity_type": short lowercase description of what it is here ("composer", "river", "university").
 - "description": a brief description of the referent, using only the supplied triplet.
 - "canonical_name": the preferred original name or value. Use the most complete form when available.
 - "fictional_name": the invented substitute for the canonical name (full name).
@@ -73,7 +77,7 @@ even if they appear in a gold answer.
 
 Return a single JSON object and nothing else:
 {"entities":[{"id":"r1","canonical_name":"Albert Einstein", \
-"fine_type":"person","description":"The physicist mentioned in the passage.", \
+"entity_type":"person","description":"The physicist mentioned in the passage.", \
 "original_aliases":["Albert Einstein","Einstein"],"fictional_name":"Daren Feldmann", \
 "alias_replacements":{"Albert Einstein":"Daren Feldmann","Einstein":"Feldmann"}}]}
 """

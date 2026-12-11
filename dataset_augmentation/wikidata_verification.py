@@ -4,7 +4,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from dataset_augmentation.prompts import VALUE_TYPES
+from dataset_augmentation.prompt_lite import VALUE_TYPES
 
 
 DUMP_PATH = Path(__file__).resolve().parents[1] / "entity_info.json"

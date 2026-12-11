@@ -19,7 +19,7 @@ from dataset_augmentation.outputs import (
     save_result,
     substituted_path,
 )
-from dataset_augmentation.prompts import VALUE_TYPES, build_entity_extraction_prompt, build_retry_prompt
+from dataset_augmentation.prompt_lite import VALUE_TYPES, build_entity_extraction_prompt, build_retry_prompt
 from dataset_augmentation.substitution import build_arms
 from dataset_augmentation.validation import parse_mappings, validate_extraction
 from dataset_augmentation.wikidata_verification import load_label_index, verify_novelties
