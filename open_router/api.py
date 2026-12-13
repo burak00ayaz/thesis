@@ -4,12 +4,12 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-MODEL = "openai/gpt-5.6-luna"
-TEMPERATURE = 1.0
+#MODEL = "openai/gpt-5.6-luna"
+MODEL = "openai/gpt-6.1-sol"
 DECISIONS_MODEL = "openai/gpt-6-luna-decisions"
 
-def send_request(query: str, model: str = MODEL, temperature: float = TEMPERATURE) -> dict:
-    api_key = os.environ["OPENROUTER_API_KEY_PERSONAL"]
+def send_request(query: str, model: str = MODEL) -> dict:
+    api_key = os.environ["OPENROUTER_API_KEY"]
     response = requests.post(
         url="https://openrouter.ai/api/v1/chat/completions",
         headers={
@@ -23,8 +23,7 @@ def send_request(query: str, model: str = MODEL, temperature: float = TEMPERATUR
                     "role": "user",
                     "content": query
                 }
-            ],
-            "temperature": temperature,
+            ]
         }
     )
     response.raise_for_status()
@@ -35,7 +34,7 @@ def create_decision(
     state: str | list[dict], questions: dict[str, dict], *, model: str = DECISIONS_MODEL
 ) -> dict:
     """Evaluate application state with OpenRouter Decisions."""
-    api_key = os.environ.get("OPENROUTER_API_KEY_PERSONAL")
+    api_key = os.environ.get("OPENROUTER_API_KEY")
     if not api_key:
         raise RuntimeError("Set OPENROUTER_API_KEY to call the OpenRouter Decisions API.")
 
