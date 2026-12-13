@@ -33,6 +33,31 @@ def main():
         db = ImaginarySubstitutedBenchmarkDatabase(benchmark_dir / "substitution" / f"{dataset}_imaginary_substituted.sqlite", read_only=True)
 
     run_metadata = {}
+    if model_enum == Model.MISTRAL:
+        from models.Mistral.mistral_model import MistralModel
+
+        run_metadata["mistral_inference"] = {
+            "dtype": str(MistralModel.DTYPE).removeprefix("torch."),
+            "max_new_tokens": MistralModel.MAX_NEW_TOKENS,
+            "batch_size": MistralModel.BATCH_SIZE,
+            "long_context_batch_size": MistralModel.LONG_CONTEXT_BATCH_SIZE,
+            "long_context_passages": MistralModel.LONG_CONTEXT_PASSAGES,
+            "long_context_prompt_tokens": MistralModel.LONG_CONTEXT_PROMPT_TOKENS,
+        }
+    elif model_enum == Model.PISCO:
+        from models.PISCO.pisco_model import PiscoModel
+
+        run_metadata["pisco_inference"] = {
+            "dtype": str(PiscoModel.DTYPE).removeprefix("torch."),
+            "attn_implementation": PiscoModel.ATTN_IMPLEMENTATION,
+            "max_new_tokens": PiscoModel.MAX_NEW_TOKENS,
+            "compression_batch_size": PiscoModel.COMPRESSION_BATCH_SIZE,
+            "answer_batch_sizes": [
+                {"max_passages": limit, "batch_size": size}
+                for limit, size in PiscoModel.ANSWER_BATCH_SIZES
+            ],
+            "decoder_adapter_merged": False,
+        }
     if args.qid_policy == QidPolicy.NOT_ENFORCED:
         run_metadata["qid_policy"] = args.qid_policy.value
     if args.context_mode != ContextMode.PASSAGE:
@@ -77,6 +102,8 @@ def main():
                 or metadata.get("lexical_side_channel_method") != run_metadata.get("lexical_side_channel_method")
                 or metadata.get("lexical_side_channel_rate") != rate
                 or metadata.get("context_mode", ContextMode.PASSAGE.value) != args.context_mode.value
+                or metadata.get("mistral_inference") != run_metadata.get("mistral_inference")
+                or metadata.get("pisco_inference") != run_metadata.get("pisco_inference")
             ):
                 raise SystemExit(f"Results database does not match the requested experiment configuration: {output_path}")
             run_keys.add((saved["question_id"], metadata.get("bin")))
@@ -169,23 +196,25 @@ def main():
 
     print(f"Running inference on {len(batch_entries)} entries.", flush=True)
     model = get_model(model_enum)
+    triplets = []
+    for row in batch_entries:
+        question = model_question(row)
+        context = row["ds_context"]
+        if args.context_mode == ContextMode.SIDE_CHANNEL_ONLY:
+            question = row["ds_question"]
+            context = [row["experiment_specific"]["lexical_side_channel_output"]]
+        triplets.append(Triplet(Dataset(dataset), row["question_id"], context, question, None))
+
     if model_enum == Model.XRAG:
-        triplets = [
-            Triplet(Dataset(dataset), row["question_id"], row["ds_context"], model_question(row), None)
-            for row in batch_entries
-        ]
         outputs = model.answer_questions_batch(triplets)
         for row, output in zip(batch_entries, outputs, strict=True):
             save_answer(results_db, row, output)
-    else:
-        for completed, row in enumerate(batch_entries, start=1):
-            if args.context_mode == ContextMode.SIDE_CHANNEL_ONLY:
-                side_channel = row["experiment_specific"]["lexical_side_channel_output"]
-                output = model.answer_question(row["ds_question"], [side_channel])
-            else:
-                output = model.answer_question(model_question(row), row["ds_context"])
-            save_answer(results_db, row, output)
-            print(f"Inference completed {completed}/{len(batch_entries)} (question {row['question_id']})", flush=True)
+        return
+
+    for completed, (index, output) in enumerate(model.iter_batch_answers(triplets), start=1):
+        row = batch_entries[index]
+        save_answer(results_db, row, output)
+        print(f"Inference completed {completed}/{len(batch_entries)} (question {row['question_id']})", flush=True)
 
 
 def build_side_channels(method, rate, contexts):
