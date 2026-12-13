@@ -1,281 +1,247 @@
 import gc
+import logging
+import shutil
+from collections.abc import Callable, Iterable, Iterator
 from pathlib import Path
+
 import torch
 from transformers import AutoTokenizer
-import shutil
 
-
-from models.model import ModelAbstract
 from corpus.types import Triplet
-from models.xRAG.src.model import SFR, XMistralForCausalLM
+from models.model import ModelAbstract
 from models.xRAG.src.language_modeling.utils import XRAG_TOKEN, get_retrieval_embeds
+from models.xRAG.src.model import SFR, XMistralForCausalLM
+
+
+logger = logging.getLogger(__name__)
+
+
+def _run_batches[T, R](
+    items: list[T],
+    batch_size: int,
+    process_batch: Callable[[list[T]], Iterable[R]],
+    stage: str,
+) -> Iterator[tuple[T, R]]:
+    start = 0
+    while start < len(items):
+        batch = items[start:start + batch_size]
+        try:
+            results = process_batch(batch)
+        except torch.OutOfMemoryError:
+            if len(batch) == 1:
+                raise
+        else:
+            yield from zip(batch, results, strict=True)
+            start += len(batch)
+            continue
+
+        # Clear the cache after the failed call's traceback has released its tensors.
+        torch.cuda.empty_cache()
+        batch_size = (len(batch) + 1) // 2
+        logger.warning(
+            "xRAG ran out of CUDA memory during %s with %d items. Retrying with a batch size of %d.",
+            stage,
+            len(batch),
+            batch_size,
+        )
 
 
 class xRAGModel(ModelAbstract):
+    DTYPE = torch.float16
+    ATTN_IMPLEMENTATION = "sdpa"
+    MAX_NEW_TOKENS = 64
+    COMPRESSION_MAX_LENGTH = 180
+    COMPRESSION_BATCH_SIZE = 16
+    BATCH_SIZE = 32
+
     def __init__(self):
         super().__init__(
             backbone_model="Mistral-7B-Instruct-v0.2",
             soft_compression="xrag-7b",
             compression_ratio=128,
         )
-
         self.device = "cuda"
-        self.dtype = torch.float16
-
+        self.dtype = self.DTYPE
         self.xrag_name = "Hannibal046/xrag-7b"
         self.retriever_name = "Salesforce/SFR-Embedding-Mistral"
-
-        # Change this to wherever you keep experiment artifacts.
         self.compression_dir = Path("models/xRAG/temp")
-        self.compression_dir.mkdir(parents=True, exist_ok=True)
 
-    # ------------------------------------------------------------------
-    # Helpers
-    # ------------------------------------------------------------------
+    @staticmethod
+    def _release_cuda_cache():
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
 
     def _embedding_path(self, triplet: Triplet) -> Path:
-        """
-        Gives every (dataset, question_id) pair its own compressed-context file.
-        """
         dataset_name = (
             triplet.dataset.value
             if hasattr(triplet.dataset, "value")
             else str(triplet.dataset)
         )
-
         dataset_dir = self.compression_dir / dataset_name
         dataset_dir.mkdir(parents=True, exist_ok=True)
-
         return dataset_dir / f"{triplet.question_id}.pt"
 
-    def _unload_model(self, model=None):
-        if model is not None:
-            del model
-
-        gc.collect()
-
-        if torch.cuda.is_available():
-            torch.cuda.empty_cache()
-
-    def _remove_temp_files(self):
-        if self.compression_dir.exists():
-            shutil.rmtree(self.compression_dir)
-
-    # ------------------------------------------------------------------
-    # 1. Compression
-    # ------------------------------------------------------------------
-
-    def batch_compress_and_save(self, triplets: list[Triplet]):
-        """
-        Compress all context chunks using SFR-Embedding-Mistral and save the
-        resulting retrieval embeddings to disk.
-
-        Each context chunk corresponds to exactly one xRAG embedding.
-        """
-
-        retriever_tokenizer = AutoTokenizer.from_pretrained(
-            self.retriever_name
-        )
-
+    def _compress_passages(self, passages: list[str]) -> dict[str, torch.Tensor]:
+        tokenizer = AutoTokenizer.from_pretrained(self.retriever_name)
         retriever = SFR.from_pretrained(
             self.retriever_name,
-            torch_dtype=self.dtype,
+            dtype=self.dtype,
+            attn_implementation=self.ATTN_IMPLEMENTATION,
         ).to(self.device).eval()
+        retriever.config.use_cache = False
 
-        for i, triplet in enumerate(triplets):
-            if not triplet.context:
-                raise ValueError(
-                    f"Triplet {triplet.question_id} has an empty context."
-                )
-            print(f"Compressing context for {triplet.question_id} (item {i+1}/{len(triplets)})...")
-            # context is list[str], therefore this creates a batch:
-            #
-            # [
-            #   chunk_1 tokens,
-            #   chunk_2 tokens,
-            #   ...
-            # ]
-            retriever_inputs = retriever_tokenizer(
-                triplet.context,
-                max_length=180, # todo should not have this hardcoded.
+        def compress(batch: list[str]) -> torch.Tensor:
+            inputs = tokenizer(
+                batch,
+                max_length=self.COMPRESSION_MAX_LENGTH,
                 truncation=True,
                 padding=True,
                 return_tensors="pt",
             ).to(self.device)
+            with torch.inference_mode():
+                return get_retrieval_embeds(retriever, inputs["input_ids"], inputs["attention_mask"]).cpu()
 
-            with torch.no_grad():
-                retrieval_embeds = get_retrieval_embeds(
-                    retriever,
-                    retriever_inputs["input_ids"],
-                    retriever_inputs["attention_mask"],
-                )
+        return dict(_run_batches(passages, self.COMPRESSION_BATCH_SIZE, compress, "passage compression"))
 
-            # Important:
-            # retrieval_embeds shape should be approximately:
-            #
-            # [number_of_context_chunks, embedding_dimension]
-            #
-            # Move to CPU before saving so the file does not depend on CUDA.
-            retrieval_embeds = retrieval_embeds.cpu()
+    def _compress_contexts(self, triplets: list[Triplet]) -> list[list[torch.Tensor]]:
+        if not triplets:
+            return []
+        for triplet in triplets:
+            if not triplet.context:
+                raise ValueError(f"Triplet {triplet.question_id} has an empty context.")
 
-            if retrieval_embeds.shape[0] != len(triplet.context):
-                raise RuntimeError(
-                    f"Embedding/chunk mismatch for "
-                    f"{triplet.question_id}: "
-                    f"{retrieval_embeds.shape[0]} embeddings for "
-                    f"{len(triplet.context)} context chunks."
-                )
+        passages = list(dict.fromkeys(passage for triplet in triplets for passage in triplet.context))
+        embeddings = self._compress_passages(passages)
+        # Only the CPU embeddings survive this stage, leaving room for the decoder.
+        self._release_cuda_cache()
+        return [[embeddings[passage] for passage in triplet.context] for triplet in triplets]
 
-            torch.save(
-                {
-                    "retrieval_embeds": retrieval_embeds,
-                    "num_chunks": len(triplet.context),
-                },
-                self._embedding_path(triplet),
-            )
+    @staticmethod
+    def _prompt(triplet: Triplet) -> str:
+        compressed_context = "\n".join(
+            f"Context {i}: {XRAG_TOKEN}" for i in range(1, len(triplet.context) + 1)
+        )
+        return (
+            "[INST] Extract relevant information from provided documents and answer the question as briefly as possible.\n\n"
+            f"{compressed_context}\n\n"
+            f"Question: {triplet.question}\n"
+            " [/INST] Answer:"
+        )
 
-        # SFR is large. Remove it before loading xRAG.
-        self._unload_model(retriever)
-
-    # ------------------------------------------------------------------
-    # 2. Load compressed contexts and answer
-    # ------------------------------------------------------------------
-
-    def batch_load_and_answer(self, triplets: list[Triplet], max_new_tokens: int = 128) -> list[str]:
-        """
-        Load previously compressed context embeddings and generate an answer
-        for every Triplet.
-
-        Returns:
-            list[str]: generated answers in the same order as triplets.
-        """
-
+    def _iter_compressed_answers(
+        self,
+        triplets: list[Triplet],
+        contexts: list[list[torch.Tensor]],
+        max_new_tokens: int,
+    ) -> Iterator[tuple[int, str]]:
+        if not triplets:
+            return
         tokenizer = AutoTokenizer.from_pretrained(
             self.xrag_name,
             padding_side="left",
             add_eos_token=False,
             use_fast=False,
         )
-
-        model = XMistralForCausalLM.from_pretrained(
-            self.xrag_name,
-            torch_dtype=self.dtype,
-        ).to(self.device).eval()
-
         xrag_token_id = tokenizer.convert_tokens_to_ids(XRAG_TOKEN)
-
-        model.set_xrag_token_id(xrag_token_id)
-
-        answers = []
-
-        for completed, triplet in enumerate(triplets, start=1):
-            embedding_path = self._embedding_path(triplet)
-
-            if not embedding_path.exists():
-                raise FileNotFoundError(
-                    f"No compressed context found for "
-                    f"{triplet.question_id}: {embedding_path}"
-                )
-
-            saved = torch.load(
-                embedding_path,
-                map_location="cpu",
-            )
-
-            retrieval_embeds = saved["retrieval_embeds"]
-            num_chunks = saved["num_chunks"]
-
-            if num_chunks != len(triplet.context):
+        token_ids = tokenizer([self._prompt(triplet) for triplet in triplets])["input_ids"]
+        for triplet, ids, context in zip(triplets, token_ids, contexts, strict=True):
+            num_xrag_tokens = ids.count(xrag_token_id)
+            if num_xrag_tokens != len(context):
                 raise RuntimeError(
-                    f"Saved xRAG embedding count does not match current "
-                    f"context for {triplet.question_id}. "
-                    f"Saved: {num_chunks}, "
-                    f"current: {len(triplet.context)}."
+                    f"xRAG token/embedding mismatch for {triplet.question_id}: "
+                    f"{num_xrag_tokens} xRAG tokens but {len(context)} embeddings."
                 )
+        ordered_indices = sorted(range(len(triplets)), key=lambda index: len(token_ids[index]))
 
-            if retrieval_embeds.shape[0] != num_chunks:
-                raise RuntimeError(
-                    f"Corrupted xRAG embedding file for "
-                    f"{triplet.question_id}: "
-                    f"{retrieval_embeds.shape[0]} embeddings but "
-                    f"metadata says {num_chunks} chunks."
-                )
+        decoder = XMistralForCausalLM.from_pretrained(
+            self.xrag_name,
+            dtype=self.dtype,
+            attn_implementation=self.ATTN_IMPLEMENTATION,
+        ).to(self.device).eval()
+        decoder.set_xrag_token_id(xrag_token_id)
 
-            # One <xRAG> token per compressed context chunk.
-            compressed_context = "\n".join(
-                f"Context {i + 1}: {XRAG_TOKEN}"
-                for i in range(num_chunks)
-            )
-
-            prompt = (
-                "Extract relevant information from provided documents and answer the question as briefly as possible.\n\n"
-                f"{compressed_context}\n\n"
-                f"Question: {triplet.question}\n"
-            )
-
-            prompt = f"[INST] {prompt} [/INST] Answer:"
-
-            inputs = tokenizer(
-                prompt,
+        def answer(indices: list[int]) -> list[str]:
+            inputs = tokenizer.pad(
+                {"input_ids": [token_ids[index] for index in indices]},
+                padding=True,
+                return_attention_mask=True,
                 return_tensors="pt",
             ).to(self.device)
-
-            # Safety check:
-            # number of xRAG tokens must equal number of embeddings.
-            num_xrag_tokens = (
-                inputs["input_ids"] == xrag_token_id
-            ).sum().item()
-
-            if num_xrag_tokens != num_chunks:
-                raise RuntimeError(
-                    f"xRAG token/embedding mismatch for "
-                    f"{triplet.question_id}: "
-                    f"{num_xrag_tokens} xRAG tokens but "
-                    f"{num_chunks} embeddings."
-                )
-
             with torch.inference_mode():
-                output = model.generate(
+                # The decoder replaces placeholders in row order.
+                retrieval_embeds = torch.stack(
+                    [embedding for index in indices for embedding in contexts[index]]
+                ).to(device=self.device, dtype=self.dtype)
+                outputs = decoder.generate(
                     input_ids=inputs["input_ids"],
                     attention_mask=inputs["attention_mask"],
-                    retrieval_embeds=retrieval_embeds.to(
-                        device=self.device,
-                        dtype=self.dtype,
-                    ),
+                    retrieval_embeds=retrieval_embeds,
                     max_new_tokens=max_new_tokens,
                     do_sample=False,
+                    pad_token_id=tokenizer.pad_token_id,
                 )
 
-            answer = tokenizer.decode(
-                output[0],
-                skip_special_tokens=True,
-                clean_up_tokenization_spaces=False,
-            ).strip()
+            # Generation from inputs_embeds returns only new tokens.
+            answers = tokenizer.batch_decode(
+                outputs.cpu(), skip_special_tokens=True, clean_up_tokenization_spaces=False,
+            )
+            return [answer.strip() for answer in answers]
 
-            answers.append(answer)
-            print(f"Inference completed {completed}/{len(triplets)} (question {triplet.question_id})", flush=True)
+        try:
+            yield from _run_batches(ordered_indices, self.BATCH_SIZE, answer, "answer generation")
+        finally:
+            del decoder
+            self._release_cuda_cache()
 
-        self._unload_model(model)
-        self._remove_temp_files()
+    def iter_batch_answers(
+        self, triplets: list[Triplet], max_new_tokens: int = MAX_NEW_TOKENS,
+    ) -> Iterator[tuple[int, str]]:
+        """Yield answers with their input indices after compressing their contexts."""
+        contexts = self._compress_contexts(triplets)
+        yield from self._iter_compressed_answers(triplets, contexts, max_new_tokens)
 
-        return answers
+    def batch_compress_and_save(self, triplets: list[Triplet]):
+        contexts = self._compress_contexts(triplets)
+        for triplet, context in zip(triplets, contexts, strict=True):
+            torch.save(
+                {"retrieval_embeds": torch.stack(context), "num_chunks": len(context)},
+                self._embedding_path(triplet),
+            )
 
-    # ------------------------------------------------------------------
-    # 3. Convenience method
-    # ------------------------------------------------------------------
+    def batch_load_and_answer(
+        self, triplets: list[Triplet], max_new_tokens: int = MAX_NEW_TOKENS,
+    ) -> list[str]:
+        contexts = []
+        for triplet in triplets:
+            if not triplet.context:
+                raise ValueError(f"Triplet {triplet.question_id} has an empty context.")
+            path = self._embedding_path(triplet)
+            if not path.exists():
+                raise FileNotFoundError(f"No compressed context found for {triplet.question_id}: {path}")
+            saved = torch.load(path, map_location="cpu", weights_only=True)
+            retrieval_embeds = saved["retrieval_embeds"]
+            num_chunks = saved["num_chunks"]
+            if num_chunks != len(triplet.context):
+                raise RuntimeError(
+                    f"Saved xRAG embedding count does not match the context for {triplet.question_id}. "
+                    f"Saved: {num_chunks}, current: {len(triplet.context)}."
+                )
+            if retrieval_embeds.shape[0] != num_chunks:
+                raise RuntimeError(
+                    f"Corrupted xRAG embedding file for {triplet.question_id}: "
+                    f"{retrieval_embeds.shape[0]} embeddings but metadata says {num_chunks} chunks."
+                )
+            contexts.append(list(retrieval_embeds.unbind()))
+        answers = sorted(self._iter_compressed_answers(triplets, contexts, max_new_tokens))
+        if self.compression_dir.exists():
+            shutil.rmtree(self.compression_dir)
+        return [answer for _, answer in answers]
 
-    def answer_questions_batch(self, triplets: list[Triplet]) -> list[str]:
-        """
-        Compress contexts first, then load the compressed representations and
-        answer all questions.
-        """
-        self.batch_compress_and_save(triplets)
-        return self.batch_load_and_answer(triplets)
+    def answer_questions_batch(
+        self, triplets: list[Triplet], max_new_tokens: int = MAX_NEW_TOKENS,
+    ) -> list[str]:
+        return [answer for _, answer in sorted(self.iter_batch_answers(triplets, max_new_tokens))]
 
-    def answer_question(self, triplet: Triplet) -> str:
-        """
-        Compress the context first, then load the compressed representation and
-        answer the question.
-        """
-        self.batch_compress_and_save([triplet])
-        return self.batch_load_and_answer([triplet])[0]
+    def answer_question(self, triplet: Triplet, max_new_tokens: int = MAX_NEW_TOKENS) -> str:
+        return self.answer_questions_batch([triplet], max_new_tokens)[0]
