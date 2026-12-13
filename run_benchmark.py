@@ -4,11 +4,12 @@ from pathlib import Path
 from sqlite3 import DatabaseError
 
 from corpus.types import Dataset, Triplet
+from dataset_augmentation.outputs import load_real_answer_entries, substituted_path
 from entity_benchmark.db import (
     ImaginarySubstitutedBenchmarkDatabase,
-    PopSubstitutedBenchmarkDatabase,
     ValidatedBenchmarkDatabase,
 )
+from lexical_side_channel.lingua.lingua_lsc import DEFAULT_RETENTION_RATE
 from lexical_side_channel.lsc import LexicalSideChannelBaseline, get_lexical_side_channel_method
 from metrics.exact_match import compute_exact_match
 from models.model import Model, get_model
@@ -17,22 +18,32 @@ from results_db.benchmark_paths import benchmark_results_path
 from results_db.new_db import ExperimentResultsDatabase
 
 
+def load_benchmark_entries(dataset, experiment, qid_policy):
+    if experiment == BenchmarkExperiment.ENTITY_CENTRIC:
+        suffix = "not_enforced" if qid_policy == QidPolicy.NOT_ENFORCED else "validated"
+        path = Path("entity_benchmark") / f"{dataset}_entity_benchmark_apple_{suffix}.sqlite"
+    else:
+        path = substituted_path(dataset, experiment.value)
+    if not path.is_file():
+        raise SystemExit(f"Benchmark input database does not exist: {path}")
+    try:
+        if experiment == BenchmarkExperiment.ENTITY_CENTRIC:
+            return ValidatedBenchmarkDatabase(path, read_only=True).get_all_entries()
+        if experiment == BenchmarkExperiment.REAL_ANSWER:
+            return load_real_answer_entries(path)
+        entries = ImaginarySubstitutedBenchmarkDatabase(path, read_only=True).get_all_entries()
+        return [entry for entry in entries if entry["variant"] == "imaginary"]
+    except DatabaseError as error:
+        raise SystemExit(f"Cannot load benchmark input {path}: {error}") from None
+
+
 def main():
     args = parse_args()
     model_enum = args.model
     dataset = args.dataset
-    benchmark_dir = Path("entity_benchmark")
-    if args.experiment == BenchmarkExperiment.ENTITY_CENTRIC:
-        suffix = "not_enforced" if args.qid_policy == QidPolicy.NOT_ENFORCED else "validated"
-        db = ValidatedBenchmarkDatabase(
-            benchmark_dir / f"{dataset}_entity_benchmark_apple_{suffix}.sqlite", read_only=True
-        )
-    elif args.experiment == BenchmarkExperiment.POPULARITY_SUBSTITUTION:
-        db = PopSubstitutedBenchmarkDatabase(benchmark_dir / "substitution" / f"{dataset}_pop_substituted.sqlite", read_only=True)
-    else:
-        db = ImaginarySubstitutedBenchmarkDatabase(benchmark_dir / "substitution" / f"{dataset}_imaginary_substituted.sqlite", read_only=True)
+    entries = load_benchmark_entries(dataset, args.experiment, args.qid_policy)
 
-    run_metadata = {}
+    run_metadata = {"experiment": args.experiment.value}
     if model_enum == Model.MISTRAL:
         from models.Mistral.mistral_model import MistralModel
 
@@ -77,8 +88,6 @@ def main():
     if args.side_channel is not None:
         run_metadata["lexical_side_channel_method"] = args.side_channel.value
         if args.side_channel == LexicalSideChannelBaseline.LINGUA_LSC:
-            from lexical_side_channel.lingua.lingua_lsc import DEFAULT_RETENTION_RATE
-
             if rate is None:
                 rate = DEFAULT_RETENTION_RATE
             run_metadata["lexical_side_channel_rate"] = rate
@@ -100,15 +109,14 @@ def main():
             raise SystemExit(f"Cannot resume {output_path}: {error}") from None
         for saved in saved_entries:
             metadata = saved["experiment_specific"]
-            saved_experiment = BenchmarkExperiment.ENTITY_CENTRIC
-            if "bin" in metadata:
-                saved_experiment = BenchmarkExperiment.POPULARITY_SUBSTITUTION
-            elif "variant" in metadata:
-                saved_experiment = BenchmarkExperiment.IMAGINARY_SUBSTITUTION
+            saved_experiment = metadata.get("experiment")
+            if saved_experiment is None and "bin" not in metadata and "variant" not in metadata:
+                # Entity-centric runs created before the experiment name was stored.
+                saved_experiment = BenchmarkExperiment.ENTITY_CENTRIC.value
             if (
                 saved["ds_id"] != dataset
                 or saved["model"] != model_enum.value
-                or saved_experiment != args.experiment
+                or saved_experiment != args.experiment.value
                 or metadata.get("qid_policy", QidPolicy.ENFORCED.value) != args.qid_policy.value
                 or metadata.get("lexical_side_channel_method") != run_metadata.get("lexical_side_channel_method")
                 or metadata.get("lexical_side_channel_rate") != rate
@@ -118,7 +126,7 @@ def main():
                 or metadata.get("xrag_inference") != run_metadata.get("xrag_inference")
             ):
                 raise SystemExit(f"Results database does not match the requested experiment configuration: {output_path}")
-            run_keys.add((saved["question_id"], metadata.get("bin")))
+            run_keys.add(saved["question_id"])
         print(f"Continuing {output_path} with {len(run_keys)} saved entries.", flush=True)
     else:
         try:
@@ -128,42 +136,25 @@ def main():
                 f"Results path already exists: {output_path}. Use --continue to resume or --output-db with a new path."
             ) from None
 
-    entries = db.get_all_entries()
     print(f"Total entries: {len(entries)}")
     if model_enum in (Model.PISCO, Model.XRAG):
         from models.PISCO.context_chunker import get_context_chunks
 
     batch_entries = []
-    created = 0
+    context_key = "ds_context" if args.experiment == BenchmarkExperiment.ENTITY_CENTRIC else "context"
 
     for i, entry in enumerate(entries, start=1):
-        source_question_id = entry["question_id"]
+        question_id = entry["question_id"]
         # This NQ question causes a memory error for PISCO.
-        if dataset == "nq" and source_question_id == "754":
+        if entry["ds"] != dataset or (dataset == "nq" and question_id == "754"):
             continue
 
-        question_id = source_question_id
-        experiment_specific = dict(run_metadata)
-        popularity_bin = entry.get("bin")
-        if args.experiment == BenchmarkExperiment.ENTITY_CENTRIC:
-            context = entry["ds_context"]
-        else:
-            if popularity_bin == "original" or entry.get("variant") == "original":
-                continue
-            context = entry["context"]
-            if popularity_bin is not None:
-                experiment_specific["bin"] = popularity_bin
-                if model_enum == Model.XRAG:
-                    question_id = f"{question_id}_{popularity_bin}"
-            else:
-                experiment_specific["variant"] = entry["variant"]
-
-        result_key = (question_id, popularity_bin)
-        if result_key in run_keys:
+        if question_id in run_keys:
             print(f"Skipping entry {i}/{len(entries)} (already processed)")
             continue
         print(f"Preparing entry {i}/{len(entries)}")
 
+        context = entry[context_key]
         if args.context_mode == ContextMode.CLOSED_BOOK:
             context = []
         elif model_enum == Model.PISCO:
@@ -173,22 +164,23 @@ def main():
         else:
             context = [context]
 
-        question = entry["ds_question"]
+        entity_info = {key: entry[key] for key in ("answer_type", "ent_qid", "wikidata")}
+        if "source_qid" in entry:
+            entity_info["source_qid"] = entry["source_qid"]
         row = {
             "ds_id": entry["ds"],
             "question_id": question_id,
-            "ds_question": question,
+            "ds_question": entry["ds_question"],
             "ds_context": context,
             "ds_answers": entry["ds_answers"],
             "model": model_enum.value,
-            "entity_info": {key: entry[key] for key in ("answer_type", "ent_qid", "wikidata")},
-            "experiment_specific": experiment_specific,
+            "entity_info": entity_info,
+            "experiment_specific": dict(run_metadata),
         }
         batch_entries.append(row)
 
-        run_keys.add(result_key)
-        created += 1
-        if args.limit is not None and created >= args.limit:
+        run_keys.add(question_id)
+        if args.limit is not None and len(batch_entries) >= args.limit:
             break
 
     if not batch_entries:

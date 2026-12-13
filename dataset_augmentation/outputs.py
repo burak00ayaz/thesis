@@ -25,6 +25,16 @@ def substituted_path(dataset, arm):
     return DATA_DIR / f"{dataset}_{arm}.sqlite"
 
 
+def load_real_answer_entries(path):
+    with closing(sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True)) as db:
+        db.row_factory = sqlite3.Row
+        entries = [dict(row) for row in db.execute("SELECT * FROM real_answer_benchmark ORDER BY rowid")]
+    for entry in entries:
+        entry["ds_answers"] = json.loads(entry["ds_answers"])
+        entry["wikidata"] = json.loads(entry["wikidata"])
+    return entries
+
+
 def paths_match(first, second):
     return first.resolve() == second.resolve() or (
         first.exists() and second.exists() and first.samefile(second)

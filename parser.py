@@ -18,9 +18,10 @@ class QidPolicy(Enum):
 
 
 class BenchmarkExperiment(Enum):
-    ENTITY_CENTRIC = "entity-centric-benchmark"
-    POPULARITY_SUBSTITUTION = "popularity-substitution-benchmark"
-    IMAGINARY_SUBSTITUTION = "imaginary-substitution-benchmark"
+    ENTITY_CENTRIC = "entity_centric_benchmark"
+    FICTIONAL_ALL = "fictional_all"
+    FICTIONAL_ANSWER = "fictional_answer"
+    REAL_ANSWER = "real_answer"
 
 
 def parse_args(argv: list[str] | None = None, *, evaluation: bool = False):
@@ -35,7 +36,7 @@ def parse_args(argv: list[str] | None = None, *, evaluation: bool = False):
     parser.add_argument(
         "--experiment", "--experiment-name",
         choices=[experiment.value for experiment in BenchmarkExperiment],
-        default=None if evaluation else BenchmarkExperiment.IMAGINARY_SUBSTITUTION.value,
+        default=None if evaluation else BenchmarkExperiment.ENTITY_CENTRIC.value,
         help="Benchmark to run.",
     )
     parser.add_argument(

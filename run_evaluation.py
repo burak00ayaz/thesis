@@ -33,23 +33,10 @@ def evaluate(path, experiment, original_path, limit=None, *, qid_policy=QidPolic
                 print_accuracy("  No QID assigned", unlinked)
         return
 
-    if experiment == BenchmarkExperiment.POPULARITY_SUBSTITUTION:
-        by_bin = defaultdict(list)
-        question_ids = set()
-        for entry in entries:
-            bin_id = entry["experiment_specific"]["bin"]
-            by_bin[bin_id].append(entry)
-            question_id = entry["question_id"]
-            if entry["model"] == Model.XRAG.value:
-                question_id = question_id.removesuffix(f"_{bin_id}")
-            question_ids.add(question_id)
-        for bin_id in ("1", "2", "3", "4", "5"):
-            print_accuracy(f"Accuracy for popularity bin {bin_id}", by_bin[bin_id])
-    else:
-        if any(entry["experiment_specific"]["variant"] != "imaginary" for entry in entries):
-            raise ValueError("Expected imaginary substitution results")
-        print_accuracy("Imaginary substitution accuracy", entries)
-        question_ids = {entry["question_id"] for entry in entries}
+    if any(entry["experiment_specific"].get("experiment") != experiment.value for entry in entries):
+        raise ValueError(f"Expected {experiment.value} results")
+    print_accuracy(f"{experiment.value} accuracy", entries)
+    question_ids = {entry["question_id"] for entry in entries}
 
     if not original_path.is_file():
         print(f"Original accuracy unavailable. Missing {original_path}")
