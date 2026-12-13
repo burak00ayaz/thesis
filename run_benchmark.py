@@ -58,6 +58,17 @@ def main():
             ],
             "decoder_adapter_merged": False,
         }
+    elif model_enum == Model.XRAG:
+        from models.xRAG.xrag_model import xRAGModel
+
+        run_metadata["xrag_inference"] = {
+            "dtype": str(xRAGModel.DTYPE).removeprefix("torch."),
+            "attn_implementation": xRAGModel.ATTN_IMPLEMENTATION,
+            "max_new_tokens": xRAGModel.MAX_NEW_TOKENS,
+            "compression_max_length": xRAGModel.COMPRESSION_MAX_LENGTH,
+            "compression_batch_size": xRAGModel.COMPRESSION_BATCH_SIZE,
+            "batch_size": xRAGModel.BATCH_SIZE,
+        }
     if args.qid_policy == QidPolicy.NOT_ENFORCED:
         run_metadata["qid_policy"] = args.qid_policy.value
     if args.context_mode != ContextMode.PASSAGE:
@@ -104,6 +115,7 @@ def main():
                 or metadata.get("context_mode", ContextMode.PASSAGE.value) != args.context_mode.value
                 or metadata.get("mistral_inference") != run_metadata.get("mistral_inference")
                 or metadata.get("pisco_inference") != run_metadata.get("pisco_inference")
+                or metadata.get("xrag_inference") != run_metadata.get("xrag_inference")
             ):
                 raise SystemExit(f"Results database does not match the requested experiment configuration: {output_path}")
             run_keys.add((saved["question_id"], metadata.get("bin")))
@@ -204,12 +216,6 @@ def main():
             question = row["ds_question"]
             context = [row["experiment_specific"]["lexical_side_channel_output"]]
         triplets.append(Triplet(Dataset(dataset), row["question_id"], context, question, None))
-
-    if model_enum == Model.XRAG:
-        outputs = model.answer_questions_batch(triplets)
-        for row, output in zip(batch_entries, outputs, strict=True):
-            save_answer(results_db, row, output)
-        return
 
     for completed, (index, output) in enumerate(model.iter_batch_answers(triplets), start=1):
         row = batch_entries[index]

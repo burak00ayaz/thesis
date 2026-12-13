@@ -93,6 +93,8 @@ Mistral uses fp16, SDPA, and a 64-token answer cap. It sorts prompts by token co
 
 PISCO uses fp16, SDPA, separate encoder and decoder adapters, and a 64-token answer cap. It compresses each distinct passage once per invocation in batches of eight. It then groups questions by passage count and uses batches of up to 64 questions for one to four passages, 32 for five to ten, and 16 for more than ten. If an answer batch runs out of GPU memory, PISCO halves its size, rounding up, and keeps the lower limit for that passage-count group. Compression batches that run out of memory are retried one passage at a time. Use a new `--output-db` when rerunning a legacy PISCO benchmark.
 
+xRAG uses fp16, SDPA, and a 64-token answer cap. It compresses each distinct passage once per invocation in batches of up to 16, then releases the retriever before loading the decoder. It sorts prompts by token count and left-pads batches of up to 32 questions. Both stages halve the batch size when they run out of GPU memory. Use a new `--output-db` when rerunning a legacy xRAG benchmark.
+
 ## Evaluate saved results
 
 Run all available baselines with `.venv/bin/python run_evaluation.py`. Use the same model, dataset, experiment, and side-channel flags to narrow the report.
@@ -105,7 +107,7 @@ Run all available baselines with `.venv/bin/python run_evaluation.py`. Use the s
 
 For a custom output file, pass its path with `--results-db` and specify the model, dataset, and experiment. Evaluation opens results read-only. For substitution runs, it reports original accuracy on matching question IDs when entity-centric results exist for the same configuration.
 
-Use `--limit N` to evaluate the first N saved rows in insertion order, per results database. Within each benchmark invocation, Mistral saves rows in prompt-length order and PISCO saves rows in passage-count order. To evaluate the first N eligible entries from the source benchmark, set `--limit N` when starting the benchmark, then evaluate the whole results database. The evaluation limit applies before grouping by answer type or popularity bin.
+Use `--limit N` to evaluate the first N saved rows in insertion order, per results database. Within each benchmark invocation, Mistral and xRAG save rows in prompt-length order, and PISCO saves rows in passage-count order. To evaluate the first N eligible entries from the source benchmark, set `--limit N` when starting the benchmark, then evaluate the whole results database. The evaluation limit applies before grouping by answer type or popularity bin.
 
 ### Entity-centric benchmark without QID enforcement
 
