@@ -59,6 +59,10 @@ def parse_args(argv: list[str] | None = None, *, evaluation: bool = False):
         help="Lingua target retention in (0, 1]. If omitted, Lingua uses 0.25.",
     )
     parser.add_argument(
+        "--side-channel-budget", type=int,
+        help="Maximum extra Mistral tokens for span_lsc or span_offline, including labels.",
+    )
+    parser.add_argument(
         "--limit", type=int,
         help="Evaluate the first N saved rows per database." if evaluation else
         "Maximum number of benchmark entries to process.",
@@ -66,6 +70,7 @@ def parse_args(argv: list[str] | None = None, *, evaluation: bool = False):
     if evaluation:
         parser.add_argument("--results-db", type=Path, help="Evaluate a custom results file. Requires model, dataset, and experiment.")
     else:
+        parser.add_argument("--side-channel-index", type=Path, help="Prebuilt SPAN Offline SQLite index.")
         parser.add_argument(
             "--output-db", type=Path,
             help="Path to the SQLite results database. Existing paths require --continue.",
@@ -91,6 +96,21 @@ def parse_args(argv: list[str] | None = None, *, evaluation: bool = False):
             parser.error("--side-channel-rate requires --side-channel lingua_lsc")
         if not 0 < args.side_channel_rate <= 1:
             parser.error("--side-channel-rate must be greater than 0 and at most 1")
+
+    offline = args.side_channel == LexicalSideChannelBaseline.SPAN_OFFLINE.value
+    if not evaluation and args.side_channel_index is not None and not offline:
+        parser.error("--side-channel-index requires --side-channel span_offline")
+    if offline or args.side_channel == LexicalSideChannelBaseline.SPAN_LSC.value:
+        if offline:
+            from lexical_side_channel.span_offline import DEFAULT_BUDGET
+        else:
+            from lexical_side_channel.span_lsc import DEFAULT_BUDGET
+        if args.side_channel_budget is None:
+            args.side_channel_budget = DEFAULT_BUDGET
+        if args.side_channel_budget < 1:
+            parser.error("--side-channel-budget must be a positive integer")
+    elif args.side_channel_budget is not None:
+        parser.error("--side-channel-budget requires --side-channel span_lsc or span_offline")
 
     args.context_mode = ContextMode(args.context_mode)
     if args.context_mode == ContextMode.SIDE_CHANNEL_ONLY:

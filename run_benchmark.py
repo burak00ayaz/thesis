@@ -43,6 +43,8 @@ def main():
     dataset = args.dataset
     entries = load_benchmark_entries(dataset, args.experiment, args.qid_policy)
 
+    context_key = "ds_context" if args.experiment == BenchmarkExperiment.ENTITY_CENTRIC else "context"
+    offline = args.side_channel == LexicalSideChannelBaseline.SPAN_OFFLINE
     run_metadata = {"experiment": args.experiment.value}
     if model_enum == Model.MISTRAL:
         from models.Mistral.mistral_model import MistralModel
@@ -87,6 +89,11 @@ def main():
     rate = args.side_channel_rate
     if args.side_channel is not None:
         run_metadata["lexical_side_channel_method"] = args.side_channel.value
+        if args.side_channel == LexicalSideChannelBaseline.SPAN_LSC:
+            from lexical_side_channel.span_lsc import READER, REVISION, LABEL
+            run_metadata["span_config"] = {
+                "reader": READER, "revision": REVISION, "budget": args.side_channel_budget, "label": LABEL,
+            }
         if args.side_channel == LexicalSideChannelBaseline.LINGUA_LSC:
             if rate is None:
                 rate = DEFAULT_RETENTION_RATE
@@ -95,10 +102,10 @@ def main():
     output_path = args.output_db or (
         benchmark_results_path(
             dataset, model_enum, args.experiment, args.side_channel, rate,
-            context_mode=args.context_mode, qid_policy=args.qid_policy,
+            budget=args.side_channel_budget, context_mode=args.context_mode, qid_policy=args.qid_policy,
         )
     )
-    run_keys = set()
+    saved_entries = []
     if args.continue_run:
         if not output_path.is_file():
             raise SystemExit(f"Results database does not exist: {output_path}. Omit --continue to start a new run.")
@@ -107,6 +114,29 @@ def main():
             saved_entries = results_db.get_all_entries()
         except DatabaseError as error:
             raise SystemExit(f"Cannot resume {output_path}: {error}") from None
+
+    remaining = {}
+    for entry in entries:
+        question_id = entry["question_id"]
+        # This NQ question causes a memory error for PISCO.
+        if entry["ds"] == dataset and not (dataset == "nq" and question_id == "754"):
+            remaining.setdefault(question_id, entry)
+    for saved in saved_entries:
+        remaining.pop(saved["question_id"], None)
+    entries = list(remaining.values())[:args.limit]
+
+    if offline:
+        from lexical_side_channel.span_offline import DEFAULT_INDEX, lookup
+        # Resolve all pending passages before chunking or creating a new output file.
+        try:
+            side_channels, run_metadata["span_config"] = lookup(
+                (r[context_key] for r in entries), args.side_channel_budget,
+                args.side_channel_index or DEFAULT_INDEX,
+            )
+        except ValueError as exc:
+            raise SystemExit(str(exc)) from None
+
+    if args.continue_run:
         for saved in saved_entries:
             metadata = saved["experiment_specific"]
             saved_experiment = metadata.get("experiment")
@@ -120,14 +150,14 @@ def main():
                 or metadata.get("qid_policy", QidPolicy.ENFORCED.value) != args.qid_policy.value
                 or metadata.get("lexical_side_channel_method") != run_metadata.get("lexical_side_channel_method")
                 or metadata.get("lexical_side_channel_rate") != rate
+                or metadata.get("span_config") != run_metadata.get("span_config")
                 or metadata.get("context_mode", ContextMode.PASSAGE.value) != args.context_mode.value
                 or metadata.get("mistral_inference") != run_metadata.get("mistral_inference")
                 or metadata.get("pisco_inference") != run_metadata.get("pisco_inference")
                 or metadata.get("xrag_inference") != run_metadata.get("xrag_inference")
             ):
                 raise SystemExit(f"Results database does not match the requested experiment configuration: {output_path}")
-            run_keys.add(saved["question_id"])
-        print(f"Continuing {output_path} with {len(run_keys)} saved entries.", flush=True)
+        print(f"Continuing {output_path} with {len(saved_entries)} saved entries.", flush=True)
     else:
         try:
             results_db = ExperimentResultsDatabase(output_path, create_new=True)
@@ -141,17 +171,8 @@ def main():
         from models.PISCO.context_chunker import get_context_chunks
 
     batch_entries = []
-    context_key = "ds_context" if args.experiment == BenchmarkExperiment.ENTITY_CENTRIC else "context"
-
     for i, entry in enumerate(entries, start=1):
         question_id = entry["question_id"]
-        # This NQ question causes a memory error for PISCO.
-        if entry["ds"] != dataset or (dataset == "nq" and question_id == "754"):
-            continue
-
-        if question_id in run_keys:
-            print(f"Skipping entry {i}/{len(entries)} (already processed)")
-            continue
         print(f"Preparing entry {i}/{len(entries)}")
 
         context = entry[context_key]
@@ -179,24 +200,33 @@ def main():
         }
         batch_entries.append(row)
 
-        run_keys.add(question_id)
-        if args.limit is not None and len(batch_entries) >= args.limit:
-            break
-
     if not batch_entries:
         print("No remaining eligible entries.")
         return
 
     if args.side_channel is not None:
-        print(f"Preparing {len(batch_entries)} side channels.", flush=True)
-        contexts = [row["ds_context"] for row in batch_entries]
-        # The worker exits before inference, releasing its entire CUDA context.
-        with ProcessPoolExecutor(max_workers=1, mp_context=get_context("spawn")) as executor:
-            side_channels = executor.submit(
-                build_side_channels, args.side_channel, rate, contexts
-            ).result()
+        if not offline:
+            print(f"Preparing {len(batch_entries)} side channels.", flush=True)
+            contexts = [row["ds_context"] for row in batch_entries]
+            # The worker exits before inference, releasing its entire CUDA context.
+            with ProcessPoolExecutor(max_workers=1, mp_context=get_context("spawn")) as executor:
+                side_channels = executor.submit(
+                    build_side_channels, args.side_channel, rate, contexts,
+                    [row["ds_question"] for row in batch_entries], args.side_channel_budget,
+                ).result()
+        from lexical_side_channel.tokens import decoder_tokenizer, extra_tokens
+
+        tokenizer = decoder_tokenizer(model_enum)
         for row, side_channel in zip(batch_entries, side_channels, strict=True):
-            row["experiment_specific"]["lexical_side_channel_output"] = side_channel
+            metadata = row["experiment_specific"]
+            metadata["lexical_side_channel_output"] = side_channel
+            if args.context_mode == ContextMode.SIDE_CHANNEL_ONLY:
+                cost = len(tokenizer.encode(side_channel, add_special_tokens=False))
+            else:
+                cost = extra_tokens(tokenizer, model_enum, row["ds_question"], model_question(row))
+            if args.side_channel_budget is not None and cost > args.side_channel_budget:
+                raise ValueError(f"Side channel exceeded budget for question {row['question_id']}")
+            metadata["lexical_side_channel_tokens"] = cost
 
     print(f"Running inference on {len(batch_entries)} entries.", flush=True)
     model = get_model(model_enum)
@@ -215,14 +245,17 @@ def main():
         print(f"Inference completed {completed}/{len(batch_entries)} (question {row['question_id']})", flush=True)
 
 
-def build_side_channels(method, rate, contexts):
-    side_channel_method = get_lexical_side_channel_method(method, rate=rate)
-    return [side_channel_method.process(context) for context in contexts]
+def build_side_channels(method, rate, contexts, questions, budget=None):
+    side_channel_method = get_lexical_side_channel_method(method, rate=rate, budget=budget)
+    return side_channel_method.process_batch(contexts, questions)
 
 
 def model_question(row):
     question = row["ds_question"]
     side_channel = row["experiment_specific"].get("lexical_side_channel_output")
+    if row["experiment_specific"].get("lexical_side_channel_method") == LexicalSideChannelBaseline.SPAN_LSC.value:
+        from lexical_side_channel.span_lsc import with_span
+        return with_span(question, side_channel)
     return f"{side_channel} {question}" if side_channel else question
 
 

@@ -1,0 +1,13 @@
+model,reference,gain_pp,lower_95,upper_95
+pisco,gliner_lsc,3.6,-0.21,7.35
+pisco,lingua_lsc@0.04,23.0,18.48,27.59
+pisco,lingua_lsc@0.1,22.2,17.56,26.87
+pisco,none,24.2,20.05,28.36
+pisco,spacy_lsc,5.2,1.61,8.81
+pisco,span_lsc,-0.2,-4.17,3.98
+xrag,gliner_lsc,2.4,-2.19,7.03
+xrag,lingua_lsc@0.04,34.0,28.97,39.03
+xrag,lingua_lsc@0.1,29.8,24.47,35.06
+xrag,none,37.8,32.89,42.82
+xrag,spacy_lsc,0.2,-4.35,4.96
+xrag,span_lsc,-6.6,-12.09,-0.89

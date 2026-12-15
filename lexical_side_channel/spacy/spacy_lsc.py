@@ -23,7 +23,7 @@ WORK_OF_ART: Titles of books, songs, etc.
 """
 
 class SpacyLSC(LexicalSideChannelMethod):
-    def process(self, context: list[str]) -> str:
+    def process(self, context: list[str], question: str = "") -> str:
         context_text = " ".join(context)
         entities = detect_entities(context_text)
         entity_names = [entity.name for entity in entities]

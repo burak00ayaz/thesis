@@ -1,0 +1,31 @@
+% No additional packages required.
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Accuracy, lexical budget and warm one-token latency on the matched NQ sample. Latencies are in milliseconds. The final column gives the change in mean latency relative to the same model without a channel.}
+\label{tab:span-online-cost}
+\begin{tabular}{llrrrrr}
+\hline
+Model & Channel & Acc. (\%) & Tokens & Mean & p95 & $\Delta$ mean \\
+\hline
+PISCO & None                & 53.50 & 0     &  88.39 &  89.85 & --- \\
+      & Cached GLiNER       & 77.50 & 69.97 &  90.90 &  96.90 & 2.51 \\
+      & Cached spaCy        & 74.75 & 77.84 &  92.40 & 101.44 & 4.01 \\
+      & Cached span control & ---   & 8.51  &  88.51 &  89.89 & 0.11 \\
+      & Online span         & 80.00 & 8.51  & 137.93 & 141.35 & 49.54 \\
+\hline
+xRAG  & None                & 19.75 & 0     &  52.42 &  55.17 & --- \\
+      & Cached GLiNER       & 57.50 & 70.99 &  65.70 &  75.82 & 13.28 \\
+      & Cached spaCy        & 57.50 & 78.85 &  67.74 &  80.11 & 15.32 \\
+      & Cached span control & ---   & 8.51  &  56.13 &  68.66 & 3.72 \\
+      & Online span         & 64.75 & 8.51  & 106.84 & 118.46 & 54.42 \\
+\hline
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.96\linewidth}
+\footnotesize
+We timed 400 paired queries on one NVIDIA Tesla V100 16 GB in FP16 at batch size one with precomputed passage embeddings. We measured wall time through the first generated token, including online selection where applicable. The cached span control reuses the query-specific result to isolate selection cost. Accuracy comes from separate runs allowing up to 64 generated tokens.
+\end{minipage}
+\end{table*}

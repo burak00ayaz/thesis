@@ -1,0 +1,1351 @@
+batch_size,trial,questions,reader_tokens,windows,batch_ms
+1,1,fictional_answer/1723,70,1,48.796007
+1,1,real_answer/1192,80,1,48.687544
+1,1,real_answer/859,84,1,48.843077
+1,1,fictional_answer/34,132,1,49.416651
+1,1,entity_centric_benchmark/2389,112,1,48.631699
+1,1,entity_centric_benchmark/1467,132,1,48.700576
+1,1,fictional_answer/1527,173,1,50.560399
+1,1,fictional_all/2291,70,1,48.132766
+1,1,real_answer/1270,87,1,48.947957
+1,1,fictional_all/2258,88,1,48.830091
+1,1,fictional_all/2389,131,1,48.528243
+1,1,fictional_answer/1461,89,1,48.753381
+1,1,fictional_all/1723,75,1,48.601617
+1,1,real_answer/431,116,1,49.534765
+1,1,fictional_answer/287,199,1,49.21703
+1,1,fictional_all/281,151,1,49.546987
+1,1,entity_centric_benchmark/1110,128,1,48.021443
+1,1,fictional_answer/631,99,1,48.703984
+1,1,fictional_all/1141,198,1,49.27937
+1,1,fictional_answer/2243,186,1,49.506175
+1,1,entity_centric_benchmark/2243,186,1,48.707649
+1,1,real_answer/593,57,1,52.104128
+1,1,entity_centric_benchmark/97,169,1,54.109134
+1,1,real_answer/1992,208,1,49.737787
+1,1,real_answer/1667,231,1,50.011876
+1,1,entity_centric_benchmark/1234,84,1,48.440733
+1,1,real_answer/1307,119,1,49.109406
+1,1,entity_centric_benchmark/646,89,1,48.542028
+1,1,entity_centric_benchmark/2326,47,1,55.634178
+1,1,fictional_all/1339,81,1,48.601845
+1,1,fictional_all/886,87,1,48.408972
+1,1,fictional_all/1098,69,1,48.50856
+1,1,real_answer/299,116,1,48.757847
+1,1,real_answer/981,313,1,50.848266
+1,1,fictional_answer/873,100,1,48.682123
+1,1,fictional_all/705,367,1,51.832706
+1,1,real_answer/155,158,1,49.470601
+1,1,fictional_answer/353,91,1,48.892491
+1,1,fictional_all/2326,51,1,48.518986
+1,1,fictional_all/1234,95,1,48.820947
+1,1,fictional_answer/97,169,1,48.823205
+1,1,entity_centric_benchmark/2278,98,1,48.977596
+1,1,fictional_answer/1152,140,1,49.142651
+1,1,real_answer/2388,95,1,48.484565
+1,1,real_answer/1721,81,1,48.367763
+1,1,real_answer/2208,144,1,49.215728
+1,1,real_answer/271,114,1,49.313792
+1,1,fictional_all/447,240,1,56.31928
+1,1,fictional_answer/1141,177,1,50.527591
+1,1,fictional_answer/1113,144,1,48.650976
+1,1,fictional_all/873,105,1,48.998622
+1,1,entity_centric_benchmark/1723,69,1,48.002794
+1,1,fictional_all/1667,263,1,50.15934
+1,1,real_answer/1779,67,1,48.653532
+1,1,fictional_all/1786,132,1,48.889113
+1,1,entity_centric_benchmark/2475,123,1,49.239658
+1,1,entity_centric_benchmark/336,125,1,49.023735
+1,1,fictional_all/1873,72,1,48.575064
+1,1,entity_centric_benchmark/1362,115,1,49.063671
+1,1,entity_centric_benchmark/908,78,1,48.90895
+1,1,fictional_all/97,181,1,49.446985
+1,1,entity_centric_benchmark/447,221,1,49.663446
+1,1,real_answer/413,193,1,49.362478
+1,1,fictional_all/1181,346,1,51.68504
+1,1,entity_centric_benchmark/934,137,1,49.482242
+1,1,fictional_answer/734,137,1,48.960843
+1,1,entity_centric_benchmark/2258,71,1,49.06946
+1,1,fictional_answer/1603,188,1,49.202845
+1,1,entity_centric_benchmark/1461,89,1,48.416342
+1,1,entity_centric_benchmark/1887,148,1,49.709805
+1,1,entity_centric_benchmark/353,89,1,48.38211
+1,1,fictional_answer/881,101,1,49.166264
+1,1,fictional_answer/980,61,1,50.328958
+1,1,entity_centric_benchmark/1144,133,1,49.401024
+1,1,fictional_answer/1786,120,1,49.110406
+1,1,fictional_answer/1721,78,1,48.491508
+1,1,entity_centric_benchmark/175,97,1,48.934514
+1,1,fictional_answer/2389,113,1,48.766762
+1,1,fictional_answer/685,274,1,50.442044
+1,1,real_answer/1149,175,1,50.2294
+1,1,fictional_answer/1643,116,1,49.204256
+1,1,entity_centric_benchmark/562,102,1,48.904591
+1,1,entity_centric_benchmark/1128,141,1,49.563461
+1,1,fictional_all/562,116,1,48.741452
+1,1,real_answer/1984,180,1,49.747547
+1,1,fictional_answer/2258,73,1,48.618612
+1,1,entity_centric_benchmark/1745,62,1,49.254237
+1,1,entity_centric_benchmark/1980,60,1,48.918845
+1,1,fictional_all/631,116,1,48.546186
+1,1,fictional_all/1110,157,1,49.445178
+1,1,entity_centric_benchmark/1384,114,1,48.762603
+1,1,entity_centric_benchmark/1603,188,1,49.254493
+1,1,entity_centric_benchmark/1514,108,1,48.693347
+1,1,fictional_answer/1586,70,1,48.418798
+1,1,fictional_answer/1756,156,1,49.573126
+1,1,entity_centric_benchmark/1786,114,1,48.92762
+1,1,fictional_answer/1608,130,1,49.499188
+1,1,fictional_all/1603,226,1,50.121906
+1,1,entity_centric_benchmark/1494,106,1,48.896518
+1,1,fictional_answer/877,110,1,49.384685
+1,1,real_answer/103,81,1,48.617005
+1,1,fictional_answer/1384,115,1,48.962327
+1,1,fictional_all/1494,122,1,49.217647
+1,1,entity_centric_benchmark/1216,160,1,49.008822
+1,1,entity_centric_benchmark/1527,166,1,49.910509
+1,1,entity_centric_benchmark/1979,102,1,48.698799
+1,1,entity_centric_benchmark/980,61,1,48.465553
+1,1,fictional_all/285,125,1,48.7408
+1,1,entity_centric_benchmark/2044,78,1,48.548063
+1,1,fictional_all/881,109,1,49.048563
+1,1,fictional_answer/1110,130,1,48.634777
+1,1,fictional_answer/2278,105,1,48.568739
+1,1,fictional_answer/2326,48,1,48.445551
+1,1,fictional_answer/1137,68,1,48.628067
+1,1,real_answer/1139,172,1,49.948641
+1,1,fictional_all/1979,119,1,48.698423
+1,1,entity_centric_benchmark/1280,23,1,48.525388
+1,1,entity_centric_benchmark/631,99,1,48.462342
+1,1,fictional_answer/1098,65,1,52.626061
+1,1,real_answer/1931,252,1,52.2875
+1,1,fictional_all/714,399,1,52.493096
+1,1,fictional_all/2252,149,1,50.269559
+1,1,fictional_all/56,112,1,48.891996
+1,1,fictional_answer/1966,259,1,50.899551
+1,1,fictional_all/753,237,1,49.992496
+1,1,fictional_answer/1234,84,1,48.464522
+1,1,real_answer/2348,130,1,49.13434
+1,1,real_answer/1065,144,1,49.021532
+1,1,entity_centric_benchmark/54,239,1,50.26064
+1,1,real_answer/1163,328,1,51.024959
+1,1,fictional_all/2036,76,1,49.019496
+1,1,fictional_answer/392,139,1,49.531972
+1,1,fictional_all/541,200,1,51.964952
+1,1,fictional_all/2249,141,1,48.992541
+1,1,real_answer/1494,104,1,49.017853
+1,1,real_answer/1802,70,1,48.791097
+1,1,fictional_answer/1873,68,1,48.701643
+1,1,fictional_all/1461,90,1,49.456652
+1,1,real_answer/2016,188,1,49.780009
+1,1,real_answer/1189,145,1,50.139542
+1,1,fictional_all/2506,82,1,48.91785
+1,1,entity_centric_benchmark/15,117,1,48.847788
+1,1,fictional_all/1280,24,1,48.275527
+1,1,fictional_answer/336,126,1,49.646176
+1,1,fictional_all/392,147,1,50.653181
+1,1,entity_centric_benchmark/1563,31,1,49.021927
+1,1,fictional_all/10,84,1,48.45035
+1,1,fictional_all/1152,152,1,49.264199
+1,1,real_answer/1407,24,1,48.30132
+1,1,fictional_answer/1280,23,1,48.763607
+1,1,fictional_answer/285,122,1,49.412357
+1,1,real_answer/2170,37,1,49.105139
+1,1,fictional_all/1984,191,1,49.298605
+1,1,real_answer/646,93,1,48.924163
+1,1,fictional_answer/709,188,1,49.059842
+1,1,real_answer/2270,177,1,49.1512
+1,1,real_answer/1234,87,1,48.60088
+1,1,entity_centric_benchmark/1756,154,1,49.470275
+1,1,real_answer/571,49,1,49.00685
+1,1,fictional_all/734,174,1,49.669619
+1,1,fictional_answer/1040,142,1,50.113643
+1,1,entity_centric_benchmark/571,49,1,48.578499
+1,1,real_answer/2631,107,1,49.11646
+1,1,real_answer/1052,116,1,48.906414
+1,1,fictional_all/798,111,1,49.113998
+1,1,real_answer/908,81,1,48.556283
+1,1,entity_centric_benchmark/371,149,1,49.429477
+1,1,real_answer/1592,108,1,48.789501
+1,1,fictional_answer/562,102,1,48.60443
+1,1,fictional_all/499,238,1,50.006212
+1,1,fictional_answer/1931,254,1,50.139753
+1,1,entity_centric_benchmark/1408,101,1,48.815129
+1,1,fictional_all/1362,122,1,48.88693
+1,1,fictional_all/1980,65,1,48.047222
+1,1,entity_centric_benchmark/1590,181,1,49.177546
+1,1,real_answer/1970,192,1,48.97882
+1,1,fictional_all/1408,123,1,48.817023
+1,1,fictional_all/287,229,1,49.959482
+1,1,real_answer/428,233,1,49.824783
+1,1,fictional_answer/1181,270,1,50.232477
+1,1,fictional_answer/174,233,1,49.612087
+1,1,fictional_answer/2475,123,1,48.732977
+1,1,fictional_answer/1216,160,1,49.068799
+1,1,real_answer/1966,258,1,50.005172
+1,1,entity_centric_benchmark/1339,80,1,48.381696
+1,1,fictional_all/1113,151,1,49.284886
+1,1,real_answer/1695,27,1,48.94589
+1,1,entity_centric_benchmark/1137,66,1,48.699934
+1,1,entity_centric_benchmark/2298,159,1,49.388538
+1,1,real_answer/881,98,1,48.561955
+1,1,fictional_all/1514,132,1,48.758824
+1,1,entity_centric_benchmark/709,188,1,48.952636
+1,1,real_answer/336,125,1,48.965451
+1,1,real_answer/120,107,1,48.660234
+1,1,entity_centric_benchmark/1152,136,1,48.85333
+1,1,real_answer/2103,147,1,48.977992
+1,1,real_answer/1723,69,1,48.096651
+1,1,fictional_answer/56,92,1,48.835222
+1,1,real_answer/302,128,1,47.894856
+1,1,fictional_all/1586,70,1,48.431648
+1,1,fictional_answer/753,192,1,48.525835
+1,1,fictional_answer/541,181,1,49.052103
+1,1,entity_centric_benchmark/1992,208,1,50.66755
+1,1,real_answer/1408,101,1,48.87589
+1,1,real_answer/392,138,1,49.67925
+1,1,real_answer/2006,123,1,48.920424
+1,1,entity_centric_benchmark/281,134,1,49.346838
+1,1,fictional_all/709,228,1,49.927589
+1,1,fictional_all/1903,128,1,48.223675
+1,1,fictional_answer/54,239,1,49.59303
+1,1,entity_centric_benchmark/1040,137,1,49.052133
+1,1,real_answer/147,84,1,48.647895
+1,1,fictional_all/1128,156,1,49.356443
+1,1,fictional_all/1467,143,1,49.606534
+1,1,real_answer/720,308,1,50.991669
+1,1,fictional_all/593,62,1,48.559448
+1,1,real_answer/118,179,1,49.932286
+1,1,real_answer/5,130,1,48.86109
+1,1,real_answer/280,163,1,49.775644
+1,1,real_answer/2460,267,1,50.423182
+1,1,real_answer/334,214,1,49.663972
+1,1,fictional_answer/1144,135,1,49.605577
+1,1,real_answer/1756,157,1,49.308832
+1,1,fictional_all/147,94,1,49.181093
+1,1,fictional_answer/2249,127,1,49.331621
+1,1,real_answer/1152,136,1,48.821059
+1,1,entity_centric_benchmark/334,206,1,49.725577
+1,1,entity_centric_benchmark/1586,70,1,48.558637
+1,1,fictional_all/2243,217,1,49.655705
+1,1,fictional_all/174,237,1,50.414738
+1,1,fictional_all/1216,180,1,49.6127
+1,1,fictional_answer/1128,141,1,48.976658
+1,1,fictional_answer/845,66,1,48.398972
+1,1,fictional_all/54,250,1,50.290614
+1,1,fictional_answer/1667,235,1,50.214191
+1,1,real_answer/1216,160,1,48.984381
+1,1,entity_centric_benchmark/1966,258,1,49.977492
+1,1,fictional_answer/2298,165,1,50.030386
+1,1,fictional_all/571,56,1,48.729299
+1,1,fictional_all/1745,68,1,48.2675
+1,1,entity_centric_benchmark/1181,270,1,49.974051
+1,1,entity_centric_benchmark/770,132,1,49.026945
+1,1,fictional_answer/646,89,1,48.557904
+1,1,fictional_all/1608,148,1,49.343698
+1,1,fictional_answer/705,312,1,50.718398
+1,1,fictional_answer/1408,105,1,48.898595
+1,1,entity_centric_benchmark/1984,175,1,49.282007
+1,1,entity_centric_benchmark/2036,72,1,48.038131
+1,1,fictional_answer/1590,192,1,48.383627
+1,1,fictional_answer/1494,108,1,48.695121
+1,1,fictional_answer/15,122,1,48.933765
+1,1,fictional_answer/571,50,1,48.943571
+1,1,entity_centric_benchmark/1931,253,1,50.272814
+1,1,fictional_answer/934,139,1,49.219768
+1,1,real_answer/341,90,1,48.755328
+1,1,entity_centric_benchmark/1141,177,1,49.47709
+1,1,fictional_answer/341,89,1,56.848787
+1,1,fictional_all/1144,150,1,50.341674
+1,1,entity_centric_benchmark/56,91,1,48.834693
+1,1,entity_centric_benchmark/1643,114,1,49.01467
+1,1,fictional_all/1931,259,1,49.992291
+1,1,fictional_answer/371,149,1,49.127184
+1,1,real_answer/396,101,1,49.021661
+1,1,fictional_answer/334,208,1,49.399529
+1,1,fictional_all/175,105,1,49.228013
+1,1,entity_centric_benchmark/1098,62,1,49.689362
+1,1,fictional_answer/1339,80,1,49.191022
+1,1,entity_centric_benchmark/714,346,1,51.282767
+1,1,fictional_answer/10,70,1,48.568243
+1,1,real_answer/2389,113,1,48.539428
+1,1,entity_centric_benchmark/685,255,1,50.158928
+1,1,real_answer/1231,157,1,49.303934
+1,1,entity_centric_benchmark/2506,81,1,48.58238
+1,1,fictional_answer/2252,136,1,48.704563
+1,1,real_answer/1210,114,1,48.918668
+1,1,entity_centric_benchmark/10,65,1,48.505923
+1,1,real_answer/1942,91,1,48.7987
+1,1,real_answer/54,243,1,49.834892
+1,1,real_answer/1299,88,1,48.491862
+1,1,entity_centric_benchmark/285,122,1,48.812262
+1,1,entity_centric_benchmark/798,109,1,48.711953
+1,1,fictional_all/336,141,1,49.024723
+1,1,fictional_answer/499,199,1,49.208819
+1,1,fictional_answer/886,83,1,49.330669
+1,1,fictional_all/908,88,1,48.29341
+1,1,fictional_all/877,119,1,48.891658
+1,1,entity_centric_benchmark/1113,140,1,49.245406
+1,1,real_answer/2566,169,1,49.848554
+1,1,real_answer/1594,134,1,56.190682
+1,1,entity_centric_benchmark/1667,231,1,49.335576
+1,1,entity_centric_benchmark/147,83,1,48.676649
+1,1,entity_centric_benchmark/2249,118,1,49.260602
+1,1,entity_centric_benchmark/1608,130,1,48.896404
+1,1,fictional_answer/175,102,1,48.621232
+1,1,fictional_answer/2036,74,1,48.926959
+1,1,entity_centric_benchmark/881,97,1,48.545282
+1,1,real_answer/447,225,1,49.977074
+1,1,real_answer/2081,76,1,48.49795
+1,1,fictional_answer/1362,115,1,49.08423
+1,1,fictional_answer/1514,108,1,48.640878
+1,1,fictional_answer/1563,31,1,48.44567
+1,1,fictional_answer/2291,68,1,48.379635
+1,1,fictional_all/1777,136,1,48.655378
+1,1,fictional_answer/1980,60,1,48.570618
+1,1,real_answer/1503,213,1,50.088212
+1,1,fictional_all/1756,183,1,49.708017
+1,1,entity_centric_benchmark/499,199,1,49.216582
+1,1,real_answer/2620,53,1,49.232824
+1,1,entity_centric_benchmark/1721,78,1,48.569035
+1,1,fictional_answer/1777,116,1,48.948427
+1,1,fictional_answer/1467,132,1,48.947594
+1,1,fictional_answer/147,87,1,48.489446
+1,1,real_answer/934,137,1,49.122859
+1,1,real_answer/287,198,1,49.133238
+1,1,fictional_answer/714,346,1,50.604815
+1,1,fictional_all/2298,189,1,49.62058
+1,1,entity_centric_benchmark/1903,121,1,49.328196
+1,1,fictional_all/934,156,1,49.228032
+1,1,fictional_answer/798,109,1,48.537066
+1,1,fictional_all/1590,225,1,56.982767
+1,1,entity_centric_benchmark/2348,130,1,49.517071
+1,1,fictional_all/1966,282,1,50.334496
+1,1,entity_centric_benchmark/1873,64,1,48.722812
+1,1,fictional_all/334,244,1,50.010163
+1,1,real_answer/937,217,1,49.317179
+1,1,fictional_answer/1992,216,1,49.267002
+1,1,fictional_all/2475,131,1,48.854163
+1,1,real_answer/1140,93,1,48.720968
+1,1,fictional_answer/2044,78,1,48.546095
+1,1,real_answer/2586,143,1,49.144533
+1,1,fictional_all/353,106,1,48.616208
+1,1,fictional_answer/1979,102,1,48.83958
+1,1,entity_centric_benchmark/845,66,1,48.488315
+1,1,real_answer/1684,72,1,48.164212
+1,1,real_answer/353,93,1,48.69234
+1,1,entity_centric_benchmark/1895,31,1,48.40324
+1,1,real_answer/2506,82,1,48.663068
+1,1,fictional_all/2044,88,1,48.321241
+1,1,fictional_all/980,64,1,48.449144
+1,1,fictional_all/1643,130,1,48.953094
+1,1,fictional_all/371,163,1,49.735397
+1,1,entity_centric_benchmark/593,55,1,49.132108
+1,1,fictional_all/845,71,1,48.604472
+1,1,real_answer/1144,137,1,48.986026
+1,1,fictional_answer/1903,118,1,48.711558
+1,1,real_answer/2465,226,1,49.459327
+1,1,real_answer/644,119,1,48.973312
+1,1,entity_centric_benchmark/341,88,1,48.716926
+1,1,real_answer/987,131,1,49.013397
+1,1,real_answer/1112,166,1,49.388427
+1,1,fictional_all/34,146,1,54.55028
+1,1,fictional_all/2348,163,1,49.834646
+1,1,real_answer/472,141,1,49.069972
+1,1,entity_centric_benchmark/2252,136,1,48.555284
+1,1,entity_centric_benchmark/1777,113,1,48.783694
+1,1,entity_centric_benchmark/877,110,1,48.873694
+1,1,fictional_answer/908,82,1,48.641165
+1,1,fictional_all/1992,243,1,49.959876
+1,1,real_answer/886,80,1,48.41946
+1,1,real_answer/2258,73,1,48.622538
+1,1,fictional_all/341,97,1,48.776694
+1,1,fictional_answer/593,57,1,48.737141
+1,1,entity_centric_benchmark/886,79,1,48.969002
+1,1,fictional_all/1527,245,1,50.40308
+1,1,entity_centric_benchmark/873,98,1,49.288227
+1,1,fictional_answer/1887,152,1,49.587967
+1,1,fictional_answer/1895,31,1,48.746316
+1,1,entity_centric_benchmark/174,228,1,49.483888
+1,1,fictional_all/1895,35,1,49.190352
+1,1,real_answer/2249,110,1,48.807354
+1,1,fictional_all/2278,111,1,48.776927
+1,1,fictional_all/1137,78,1,48.466533
+1,1,entity_centric_benchmark/34,132,1,49.102277
+1,1,fictional_all/1040,180,1,49.681313
+1,1,entity_centric_benchmark/287,198,1,49.04526
+1,1,entity_centric_benchmark/705,300,1,50.789281
+1,1,fictional_all/1721,85,1,50.12563
+1,1,fictional_all/1384,127,1,49.768028
+1,1,entity_centric_benchmark/753,187,1,51.04366
+1,1,real_answer/1223,87,1,49.24122
+1,1,fictional_all/1887,164,1,50.244189
+1,1,fictional_answer/2348,131,1,49.019878
+1,1,real_answer/1784,68,1,48.383601
+1,1,entity_centric_benchmark/541,179,1,49.43008
+1,1,entity_centric_benchmark/734,125,1,49.170315
+1,1,fictional_all/646,105,1,48.850165
+1,1,real_answer/980,60,1,48.567169
+1,1,fictional_answer/281,134,1,48.835529
+1,1,fictional_all/15,131,1,49.033422
+1,1,fictional_answer/1984,176,1,49.278919
+1,1,fictional_answer/2506,82,1,48.681708
+1,1,real_answer/1661,87,1,48.582205
+1,1,real_answer/541,181,1,49.278916
+1,1,real_answer/978,90,1,48.870437
+1,1,fictional_all/685,298,1,50.842049
+1,1,fictional_answer/1745,62,1,48.678258
+1,1,entity_centric_benchmark/392,138,1,48.978731
+1,1,real_answer/2252,140,1,49.133904
+1,1,fictional_answer/447,221,1,49.448202
+1,1,fictional_all/1563,33,1,48.964774
+1,2,real_answer/937,217,1,49.537462
+1,2,fictional_answer/1216,160,1,49.087274
+1,2,entity_centric_benchmark/1280,23,1,47.907602
+1,2,fictional_answer/714,346,1,50.980158
+1,2,fictional_answer/1563,31,1,48.463169
+1,2,real_answer/5,130,1,48.801057
+1,2,fictional_answer/1128,141,1,49.38693
+1,2,entity_centric_benchmark/499,199,1,49.07685
+1,2,fictional_answer/631,99,1,48.716248
+1,2,fictional_all/1777,136,1,48.706044
+1,2,fictional_all/1514,132,1,48.722664
+1,2,real_answer/396,101,1,48.46058
+1,2,fictional_answer/10,70,1,48.405264
+1,2,real_answer/1407,24,1,47.668078
+1,2,fictional_all/1992,243,1,49.410776
+1,2,fictional_answer/1667,235,1,49.488235
+1,2,entity_centric_benchmark/341,88,1,48.265773
+1,2,real_answer/147,84,1,48.40947
+1,2,fictional_all/1339,81,1,48.529209
+1,2,real_answer/336,125,1,49.054805
+1,2,fictional_all/1384,127,1,49.303203
+1,2,real_answer/428,233,1,49.810305
+1,2,fictional_all/1979,119,1,49.036168
+1,2,real_answer/1216,160,1,49.380481
+1,2,real_answer/981,313,1,50.639608
+1,2,entity_centric_benchmark/1895,31,1,48.662191
+1,2,entity_centric_benchmark/2249,118,1,48.820462
+1,2,fictional_answer/392,139,1,48.868355
+1,2,entity_centric_benchmark/1667,231,1,49.505324
+1,2,real_answer/593,57,1,48.747986
+1,2,fictional_answer/1721,78,1,48.491764
+1,2,fictional_all/54,250,1,49.724502
+1,2,entity_centric_benchmark/1786,114,1,48.731084
+1,2,fictional_answer/1992,216,1,48.944904
+1,2,real_answer/2270,177,1,49.253535
+1,2,fictional_answer/1603,188,1,49.114314
+1,2,fictional_all/336,141,1,48.877877
+1,2,fictional_answer/1643,116,1,48.836334
+1,2,fictional_answer/685,274,1,49.736295
+1,2,entity_centric_benchmark/845,66,1,48.295722
+1,2,entity_centric_benchmark/1966,258,1,49.970477
+1,2,fictional_answer/1608,130,1,49.023619
+1,2,entity_centric_benchmark/2389,112,1,48.191947
+1,2,fictional_answer/2258,73,1,48.466392
+1,2,entity_centric_benchmark/2326,47,1,48.454469
+1,2,fictional_answer/281,134,1,48.649618
+1,2,entity_centric_benchmark/336,125,1,48.845396
+1,2,fictional_answer/1467,132,1,48.700517
+1,2,real_answer/2566,169,1,49.148698
+1,2,entity_centric_benchmark/1745,62,1,48.420723
+1,2,fictional_all/798,111,1,48.556597
+1,2,entity_centric_benchmark/334,206,1,49.101243
+1,2,entity_centric_benchmark/353,89,1,48.595148
+1,2,real_answer/155,158,1,49.373925
+1,2,entity_centric_benchmark/2506,81,1,48.595931
+1,2,fictional_answer/56,92,1,48.548559
+1,2,entity_centric_benchmark/1643,114,1,48.913892
+1,2,real_answer/1503,213,1,49.437314
+1,2,fictional_answer/447,221,1,49.410855
+1,2,fictional_all/341,97,1,48.75842
+1,2,real_answer/980,60,1,48.533639
+1,2,real_answer/353,93,1,48.561914
+1,2,real_answer/1163,328,1,50.210512
+1,2,fictional_all/1980,65,1,48.333054
+1,2,fictional_all/1144,150,1,49.215025
+1,2,fictional_all/1667,263,1,50.212122
+1,2,entity_centric_benchmark/1979,102,1,48.596778
+1,2,fictional_answer/15,122,1,48.826198
+1,2,entity_centric_benchmark/1141,177,1,49.130331
+1,2,entity_centric_benchmark/1527,166,1,49.579239
+1,2,entity_centric_benchmark/2258,71,1,48.468611
+1,2,fictional_all/1966,282,1,49.947977
+1,2,real_answer/1992,208,1,48.860704
+1,2,real_answer/1307,119,1,49.040769
+1,2,entity_centric_benchmark/392,138,1,48.995043
+1,2,fictional_all/1887,164,1,49.473503
+1,2,real_answer/908,81,1,48.414579
+1,2,fictional_all/1586,70,1,48.346144
+1,2,entity_centric_benchmark/1931,253,1,49.754936
+1,2,entity_centric_benchmark/2278,98,1,48.619795
+1,2,fictional_answer/1777,116,1,48.909886
+1,2,fictional_answer/1144,135,1,49.064227
+1,2,fictional_answer/1527,173,1,49.360556
+1,2,real_answer/859,84,1,48.515689
+1,2,fictional_all/2249,141,1,49.166317
+1,2,entity_centric_benchmark/1128,141,1,49.153869
+1,2,real_answer/1667,231,1,49.529762
+1,2,real_answer/1984,180,1,49.501896
+1,2,fictional_all/1113,151,1,49.39368
+1,2,fictional_all/1721,85,1,48.48684
+1,2,entity_centric_benchmark/281,134,1,48.949152
+1,2,fictional_all/1745,68,1,48.499632
+1,2,real_answer/2620,53,1,48.410721
+1,2,fictional_answer/1113,144,1,48.783245
+1,2,entity_centric_benchmark/571,49,1,48.72679
+1,2,fictional_answer/2044,78,1,48.927898
+1,2,entity_centric_benchmark/734,125,1,49.151935
+1,2,fictional_answer/1903,118,1,48.985878
+1,2,fictional_all/1931,259,1,50.327209
+1,2,fictional_answer/1234,84,1,48.574603
+1,2,real_answer/2249,110,1,48.976308
+1,2,entity_centric_benchmark/2298,159,1,49.315551
+1,2,real_answer/978,90,1,48.670409
+1,2,entity_centric_benchmark/1873,64,1,48.254335
+1,2,entity_centric_benchmark/1110,128,1,48.124231
+1,2,real_answer/1210,114,1,48.733772
+1,2,fictional_answer/1931,254,1,49.827877
+1,2,entity_centric_benchmark/1040,137,1,49.018687
+1,2,entity_centric_benchmark/1467,132,1,48.77617
+1,2,fictional_answer/1461,89,1,48.632306
+1,2,entity_centric_benchmark/1384,114,1,48.845918
+1,2,fictional_answer/734,137,1,49.031033
+1,2,fictional_answer/1280,23,1,47.906891
+1,2,entity_centric_benchmark/175,97,1,48.638519
+1,2,fictional_all/334,244,1,49.486439
+1,2,entity_centric_benchmark/908,78,1,48.453986
+1,2,fictional_answer/1873,68,1,48.587042
+1,2,fictional_answer/285,122,1,48.822973
+1,2,fictional_all/631,116,1,48.758492
+1,2,fictional_answer/2326,48,1,47.946527
+1,2,fictional_answer/881,101,1,48.353908
+1,2,fictional_all/1234,95,1,48.581073
+1,2,entity_centric_benchmark/285,122,1,48.65415
+1,2,fictional_answer/1723,70,1,48.273723
+1,2,entity_centric_benchmark/2243,186,1,49.175134
+1,2,entity_centric_benchmark/1408,101,1,48.586723
+1,2,entity_centric_benchmark/1903,121,1,48.596083
+1,2,fictional_answer/571,50,1,48.488476
+1,2,entity_centric_benchmark/1608,130,1,48.80266
+1,2,fictional_answer/2348,131,1,48.694618
+1,2,real_answer/431,116,1,48.91189
+1,2,fictional_answer/174,233,1,49.072198
+1,2,real_answer/2081,76,1,48.489445
+1,2,fictional_answer/1984,176,1,48.849606
+1,2,real_answer/341,90,1,48.509352
+1,2,entity_centric_benchmark/1494,106,1,48.751117
+1,2,real_answer/1784,68,1,48.403963
+1,2,entity_centric_benchmark/1113,140,1,49.050008
+1,2,fictional_answer/1586,70,1,48.28022
+1,2,entity_centric_benchmark/1586,70,1,48.410898
+1,2,fictional_all/734,174,1,49.146519
+1,2,fictional_answer/499,199,1,49.099376
+1,2,real_answer/1970,192,1,48.636045
+1,2,entity_centric_benchmark/980,61,1,48.589013
+1,2,fictional_all/34,146,1,49.124092
+1,2,fictional_all/2389,131,1,48.855634
+1,2,fictional_answer/34,132,1,48.792997
+1,2,fictional_answer/705,312,1,49.816671
+1,2,real_answer/1802,70,1,48.320129
+1,2,fictional_answer/562,102,1,48.568777
+1,2,fictional_all/886,87,1,48.701035
+1,2,fictional_all/934,156,1,49.668779
+1,2,real_answer/2170,37,1,48.392517
+1,2,fictional_all/873,105,1,48.83557
+1,2,real_answer/2388,95,1,48.514186
+1,2,real_answer/1299,88,1,48.299689
+1,2,fictional_answer/886,83,1,48.554454
+1,2,fictional_all/2252,149,1,49.142626
+1,2,real_answer/1756,157,1,49.259042
+1,2,fictional_answer/341,89,1,48.67928
+1,2,entity_centric_benchmark/798,109,1,48.782656
+1,2,fictional_all/2258,88,1,48.42785
+1,2,entity_centric_benchmark/1514,108,1,48.70021
+1,2,real_answer/302,128,1,48.189107
+1,2,real_answer/644,119,1,48.85575
+1,2,entity_centric_benchmark/709,188,1,49.060764
+1,2,real_answer/1152,136,1,48.694754
+1,2,fictional_all/1563,33,1,48.223567
+1,2,fictional_all/541,200,1,48.769216
+1,2,entity_centric_benchmark/1137,66,1,48.321037
+1,2,fictional_all/1362,122,1,48.814868
+1,2,fictional_answer/1098,65,1,48.134146
+1,2,entity_centric_benchmark/2348,130,1,48.79657
+1,2,entity_centric_benchmark/1098,62,1,48.44322
+1,2,entity_centric_benchmark/2475,123,1,48.744614
+1,2,fictional_answer/287,199,1,49.214982
+1,2,real_answer/934,137,1,48.904561
+1,2,real_answer/1695,27,1,48.440285
+1,2,real_answer/2389,113,1,48.712762
+1,2,real_answer/2465,226,1,49.179514
+1,2,fictional_all/2475,131,1,48.938763
+1,2,real_answer/2006,123,1,48.924036
+1,2,entity_centric_benchmark/1461,89,1,48.701473
+1,2,entity_centric_benchmark/1216,160,1,48.878324
+1,2,entity_centric_benchmark/1339,80,1,48.263308
+1,2,entity_centric_benchmark/1721,78,1,48.714453
+1,2,fictional_all/593,62,1,48.548353
+1,2,real_answer/447,225,1,49.406272
+1,2,fictional_all/15,131,1,48.663091
+1,2,real_answer/2631,107,1,48.918195
+1,2,entity_centric_benchmark/2036,72,1,48.091778
+1,2,real_answer/1494,104,1,48.195646
+1,2,fictional_all/571,56,1,48.434653
+1,2,real_answer/1931,252,1,49.945563
+1,2,entity_centric_benchmark/881,97,1,48.830912
+1,2,fictional_all/1786,132,1,49.082405
+1,2,real_answer/2258,73,1,48.885087
+1,2,fictional_answer/934,139,1,49.719857
+1,2,entity_centric_benchmark/1144,133,1,49.197563
+1,2,fictional_answer/873,100,1,48.725872
+1,2,real_answer/271,114,1,49.021926
+1,2,fictional_all/714,399,1,50.966866
+1,2,entity_centric_benchmark/886,79,1,48.524214
+1,2,real_answer/1270,87,1,48.53345
+1,2,fictional_all/2243,217,1,49.31733
+1,2,fictional_answer/1979,102,1,48.443887
+1,2,fictional_all/281,151,1,49.187674
+1,2,fictional_all/1461,90,1,48.648238
+1,2,real_answer/118,179,1,49.317326
+1,2,real_answer/413,193,1,48.958063
+1,2,fictional_all/1527,245,1,49.515993
+1,2,real_answer/1192,80,1,48.202596
+1,2,fictional_all/175,105,1,48.613219
+1,2,fictional_all/1110,157,1,49.175344
+1,2,real_answer/1144,137,1,49.052973
+1,2,real_answer/1065,144,1,48.900783
+1,2,fictional_answer/353,91,1,48.541412
+1,2,fictional_answer/2278,105,1,48.835465
+1,2,entity_centric_benchmark/1723,69,1,48.479834
+1,2,fictional_answer/97,169,1,49.25212
+1,2,entity_centric_benchmark/562,102,1,48.626616
+1,2,fictional_answer/1966,259,1,49.960461
+1,2,fictional_answer/2291,68,1,48.257702
+1,2,real_answer/1684,72,1,48.121314
+1,2,real_answer/334,214,1,49.241136
+1,2,fictional_all/1152,152,1,48.96175
+1,2,fictional_all/1903,128,1,47.913488
+1,2,fictional_answer/1408,105,1,48.586269
+1,2,fictional_answer/798,109,1,48.722041
+1,2,entity_centric_benchmark/1234,84,1,48.386803
+1,2,entity_centric_benchmark/147,83,1,48.553554
+1,2,fictional_all/2298,189,1,49.113355
+1,2,fictional_all/2291,70,1,48.285666
+1,2,entity_centric_benchmark/1756,154,1,49.218007
+1,2,fictional_answer/175,102,1,48.652254
+1,2,real_answer/1723,69,1,48.356063
+1,2,fictional_answer/753,192,1,48.565622
+1,2,fictional_all/1280,24,1,47.561266
+1,2,fictional_answer/336,126,1,48.826926
+1,2,entity_centric_benchmark/685,255,1,49.591851
+1,2,real_answer/1408,101,1,48.540667
+1,2,fictional_answer/1040,142,1,49.056962
+1,2,fictional_answer/147,87,1,48.37128
+1,2,entity_centric_benchmark/1590,181,1,49.044573
+1,2,real_answer/1139,172,1,49.338804
+1,2,fictional_all/1756,183,1,48.91168
+1,2,fictional_answer/371,149,1,49.160625
+1,2,fictional_all/753,237,1,49.250738
+1,2,real_answer/720,308,1,50.304049
+1,2,entity_centric_benchmark/34,132,1,48.812688
+1,2,fictional_all/1408,123,1,48.937492
+1,2,fictional_all/1590,225,1,49.444622
+1,2,real_answer/541,181,1,49.080841
+1,2,fictional_all/1494,122,1,48.800344
+1,2,real_answer/1140,93,1,48.623378
+1,2,entity_centric_benchmark/2044,78,1,48.479421
+1,2,fictional_answer/1110,130,1,48.86327
+1,2,fictional_all/353,106,1,48.396892
+1,2,entity_centric_benchmark/2252,136,1,48.51638
+1,2,real_answer/1231,157,1,49.05108
+1,2,real_answer/1223,87,1,48.558577
+1,2,fictional_all/685,298,1,49.878274
+1,2,fictional_all/709,228,1,48.972833
+1,2,fictional_answer/54,239,1,49.486156
+1,2,fictional_all/1181,346,1,50.67906
+1,2,entity_centric_benchmark/287,198,1,49.09634
+1,2,fictional_all/1128,156,1,49.156695
+1,2,fictional_answer/1786,120,1,48.570868
+1,2,fictional_all/1608,148,1,49.098562
+1,2,entity_centric_benchmark/646,89,1,48.59262
+1,2,entity_centric_benchmark/1992,208,1,48.850591
+1,2,fictional_answer/646,89,1,48.481872
+1,2,real_answer/886,80,1,48.071744
+1,2,fictional_all/1141,198,1,49.242939
+1,2,real_answer/1966,258,1,50.275739
+1,2,fictional_answer/1756,156,1,49.150974
+1,2,fictional_answer/2475,123,1,48.877622
+1,2,fictional_all/1603,226,1,49.392173
+1,2,real_answer/392,138,1,49.201855
+1,2,real_answer/1592,108,1,49.01341
+1,2,fictional_all/287,229,1,49.69701
+1,2,fictional_all/147,94,1,48.648311
+1,2,real_answer/2252,140,1,49.160615
+1,2,fictional_answer/541,181,1,49.094837
+1,2,fictional_answer/980,61,1,48.515334
+1,2,fictional_all/97,181,1,49.288435
+1,2,entity_centric_benchmark/631,99,1,48.673113
+1,2,fictional_all/1040,180,1,49.469915
+1,2,fictional_answer/709,188,1,49.097664
+1,2,real_answer/1661,87,1,48.451122
+1,2,real_answer/1594,134,1,48.982034
+1,2,fictional_answer/1137,68,1,48.374645
+1,2,fictional_all/705,367,1,50.964034
+1,2,fictional_answer/1494,108,1,48.778517
+1,2,fictional_all/2326,51,1,48.390122
+1,2,fictional_answer/1141,177,1,49.082907
+1,2,fictional_all/447,240,1,48.869919
+1,2,fictional_answer/1339,80,1,48.047267
+1,2,fictional_all/1098,69,1,48.297493
+1,2,entity_centric_benchmark/873,98,1,48.657433
+1,2,real_answer/287,198,1,49.385091
+1,2,real_answer/2506,82,1,48.709839
+1,2,real_answer/472,141,1,49.615964
+1,2,real_answer/1189,145,1,49.593961
+1,2,real_answer/1942,91,1,49.07364
+1,2,fictional_all/56,112,1,48.853702
+1,2,fictional_answer/1980,60,1,48.81225
+1,2,fictional_answer/334,208,1,49.163437
+1,2,entity_centric_benchmark/56,91,1,48.684653
+1,2,real_answer/1234,87,1,48.472123
+1,2,entity_centric_benchmark/174,228,1,49.30317
+1,2,fictional_all/562,116,1,48.842691
+1,2,entity_centric_benchmark/54,239,1,49.39017
+1,2,fictional_answer/908,82,1,48.56908
+1,2,fictional_all/877,119,1,48.796687
+1,2,real_answer/1721,81,1,48.567148
+1,2,fictional_answer/1590,192,1,48.680945
+1,2,real_answer/571,49,1,48.261484
+1,2,fictional_answer/2249,127,1,48.862793
+1,2,fictional_all/2036,76,1,48.473412
+1,2,fictional_all/2278,111,1,48.789265
+1,2,fictional_answer/2252,136,1,48.473009
+1,2,real_answer/2348,130,1,48.816549
+1,2,real_answer/1779,67,1,48.304818
+1,2,real_answer/1149,175,1,49.290671
+1,2,fictional_all/1895,35,1,48.392335
+1,2,fictional_answer/877,110,1,48.562355
+1,2,real_answer/1112,166,1,49.521075
+1,2,fictional_all/1723,75,1,48.542385
+1,2,entity_centric_benchmark/447,221,1,49.473374
+1,2,entity_centric_benchmark/1984,175,1,49.139504
+1,2,fictional_all/881,109,1,48.586243
+1,2,fictional_answer/1887,152,1,48.941365
+1,2,real_answer/299,116,1,48.942115
+1,2,fictional_answer/2036,74,1,48.449984
+1,2,real_answer/881,98,1,48.481433
+1,2,real_answer/1052,116,1,48.641495
+1,2,real_answer/120,107,1,48.576839
+1,2,entity_centric_benchmark/1777,113,1,48.808483
+1,2,fictional_all/646,105,1,48.578672
+1,2,fictional_all/1216,180,1,49.464929
+1,2,fictional_answer/1362,115,1,48.953865
+1,2,entity_centric_benchmark/877,110,1,48.70395
+1,2,real_answer/54,243,1,49.48179
+1,2,real_answer/2460,267,1,49.821361
+1,2,fictional_all/1984,191,1,49.338625
+1,2,fictional_all/2348,163,1,49.604952
+1,2,fictional_all/10,84,1,48.621259
+1,2,fictional_all/2506,82,1,48.390111
+1,2,fictional_answer/1895,31,1,48.596971
+1,2,fictional_all/1467,143,1,49.112296
+1,2,fictional_all/392,147,1,49.095472
+1,2,fictional_answer/2243,186,1,48.916656
+1,2,entity_centric_benchmark/1563,31,1,48.427712
+1,2,fictional_all/908,88,1,48.3518
+1,2,entity_centric_benchmark/97,169,1,49.28341
+1,2,entity_centric_benchmark/541,179,1,49.461218
+1,2,fictional_all/2044,88,1,48.38237
+1,2,real_answer/2208,144,1,48.701391
+1,2,real_answer/280,163,1,49.551599
+1,2,fictional_answer/1384,115,1,48.732717
+1,2,fictional_all/499,238,1,49.160121
+1,2,entity_centric_benchmark/714,346,1,50.397138
+1,2,entity_centric_benchmark/15,117,1,48.559994
+1,2,fictional_answer/2389,113,1,48.653875
+1,2,entity_centric_benchmark/371,149,1,52.402826
+1,2,entity_centric_benchmark/593,55,1,49.941271
+1,2,fictional_all/174,237,1,49.675125
+1,2,entity_centric_benchmark/753,187,1,49.303709
+1,2,real_answer/646,93,1,49.197513
+1,2,fictional_answer/2298,165,1,50.011685
+1,2,fictional_answer/845,66,1,48.670067
+1,2,fictional_all/1643,130,1,49.254484
+1,2,entity_centric_benchmark/705,300,1,50.504792
+1,2,real_answer/2586,143,1,49.386824
+1,2,fictional_all/1873,72,1,48.813434
+1,2,real_answer/103,81,1,48.651718
+1,2,fictional_all/980,64,1,48.596945
+1,2,fictional_all/1137,78,1,48.519464
+1,2,entity_centric_benchmark/770,132,1,49.066374
+1,2,fictional_all/845,71,1,48.55483
+1,2,fictional_all/285,125,1,49.36322
+1,2,entity_centric_benchmark/1181,270,1,50.075431
+1,2,entity_centric_benchmark/1603,188,1,49.23819
+1,2,fictional_answer/1181,270,1,49.6418
+1,2,entity_centric_benchmark/1887,148,1,49.213058
+1,2,real_answer/987,131,1,49.03856
+1,2,fictional_answer/1514,108,1,48.959183
+1,2,fictional_all/371,163,1,49.551825
+1,2,entity_centric_benchmark/1152,136,1,48.865353
+1,2,fictional_answer/2506,82,1,48.57688
+1,2,entity_centric_benchmark/1980,60,1,48.598113
+1,2,real_answer/2016,188,1,49.241737
+1,2,entity_centric_benchmark/934,137,1,49.046376
+1,2,entity_centric_benchmark/10,65,1,48.466615
+1,2,entity_centric_benchmark/1362,115,1,48.81006
+1,2,fictional_answer/1745,62,1,48.786565
+1,2,fictional_answer/1152,140,1,57.47133
+1,2,real_answer/2103,147,1,50.543685
+1,2,fictional_answer/593,57,1,49.43345
+1,3,fictional_all/845,71,1,48.843205
+1,3,fictional_all/1966,282,1,50.615328
+1,3,real_answer/981,313,1,50.665233
+1,3,fictional_answer/1144,135,1,48.911729
+1,3,fictional_all/1777,136,1,48.774821
+1,3,fictional_all/934,156,1,49.273674
+1,3,fictional_all/1745,68,1,48.319508
+1,3,fictional_answer/2389,113,1,48.737814
+1,3,real_answer/1223,87,1,48.799539
+1,3,fictional_all/2291,70,1,48.354549
+1,3,entity_centric_benchmark/1667,231,1,49.598145
+1,3,real_answer/103,81,1,48.504929
+1,3,real_answer/2258,73,1,48.679269
+1,3,entity_centric_benchmark/908,78,1,48.800941
+1,3,fictional_answer/15,122,1,48.991743
+1,3,entity_centric_benchmark/571,49,1,48.394661
+1,3,fictional_answer/934,139,1,49.106204
+1,3,entity_centric_benchmark/1144,133,1,48.96519
+1,3,entity_centric_benchmark/1777,113,1,48.749175
+1,3,entity_centric_benchmark/1113,140,1,49.232108
+1,3,real_answer/1052,116,1,48.98876
+1,3,fictional_answer/499,199,1,49.324251
+1,3,fictional_all/1110,157,1,49.204354
+1,3,entity_centric_benchmark/175,97,1,48.665931
+1,3,entity_centric_benchmark/541,179,1,49.381822
+1,3,fictional_all/447,240,1,49.151943
+1,3,real_answer/431,116,1,49.098637
+1,3,fictional_all/2326,51,1,48.587983
+1,3,entity_centric_benchmark/1280,23,1,47.897375
+1,3,entity_centric_benchmark/2389,112,1,48.229814
+1,3,real_answer/1723,69,1,48.378174
+1,3,fictional_answer/1514,108,1,49.584769
+1,3,entity_centric_benchmark/97,169,1,49.547212
+1,3,entity_centric_benchmark/845,66,1,48.425748
+1,3,fictional_answer/1786,120,1,48.639326
+1,3,fictional_all/1931,259,1,50.344132
+1,3,fictional_answer/1467,132,1,49.038251
+1,3,entity_centric_benchmark/1873,64,1,48.207083
+1,3,fictional_answer/336,126,1,49.358475
+1,3,fictional_answer/1895,31,1,48.567145
+1,3,real_answer/336,125,1,48.948411
+1,3,real_answer/1231,157,1,49.203623
+1,3,entity_centric_benchmark/1984,175,1,49.365097
+1,3,real_answer/1984,180,1,49.367221
+1,3,entity_centric_benchmark/447,221,1,49.24479
+1,3,entity_centric_benchmark/1040,137,1,48.973599
+1,3,entity_centric_benchmark/709,188,1,49.33254
+1,3,real_answer/1270,87,1,48.464862
+1,3,real_answer/1210,114,1,48.837116
+1,3,entity_centric_benchmark/1467,132,1,48.785149
+1,3,fictional_all/1141,198,1,49.184872
+1,3,fictional_answer/56,92,1,48.853248
+1,3,fictional_answer/845,66,1,48.54962
+1,3,entity_centric_benchmark/1234,84,1,48.344579
+1,3,entity_centric_benchmark/371,149,1,49.199174
+1,3,real_answer/1408,101,1,48.704692
+1,3,fictional_all/1723,75,1,48.287847
+1,3,fictional_answer/1745,62,1,48.607274
+1,3,fictional_all/1984,191,1,49.106855
+1,3,entity_centric_benchmark/1603,188,1,49.141209
+1,3,real_answer/1112,166,1,49.313736
+1,3,entity_centric_benchmark/1181,270,1,49.805147
+1,3,entity_centric_benchmark/1098,62,1,48.470273
+1,3,fictional_answer/174,233,1,49.428711
+1,3,real_answer/1721,81,1,49.951135
+1,3,real_answer/5,130,1,49.931449
+1,3,fictional_all/1786,132,1,49.215363
+1,3,fictional_all/593,62,1,48.536199
+1,3,fictional_all/371,163,1,49.454821
+1,3,entity_centric_benchmark/1992,208,1,48.970205
+1,3,fictional_all/287,229,1,49.495498
+1,3,entity_centric_benchmark/1152,136,1,48.835945
+1,3,real_answer/413,193,1,48.957027
+1,3,fictional_all/1280,24,1,47.644091
+1,3,entity_centric_benchmark/334,206,1,49.421231
+1,3,fictional_answer/1098,65,1,48.38758
+1,3,entity_centric_benchmark/147,83,1,48.716467
+1,3,entity_centric_benchmark/15,117,1,48.591988
+1,3,fictional_all/174,237,1,49.158856
+1,3,fictional_answer/334,208,1,48.933227
+1,3,fictional_all/753,237,1,49.219019
+1,3,fictional_answer/1667,235,1,49.296148
+1,3,entity_centric_benchmark/1362,115,1,48.79366
+1,3,fictional_answer/10,70,1,48.298973
+1,3,fictional_answer/285,122,1,48.978406
+1,3,entity_centric_benchmark/593,55,1,48.488797
+1,3,fictional_answer/175,102,1,48.611474
+1,3,real_answer/147,84,1,48.452352
+1,3,fictional_answer/881,101,1,48.670365
+1,3,real_answer/1966,258,1,49.846254
+1,3,fictional_answer/1339,80,1,48.280333
+1,3,real_answer/987,131,1,48.808643
+1,3,fictional_answer/709,188,1,49.007165
+1,3,fictional_answer/2252,136,1,48.717515
+1,3,entity_centric_benchmark/34,132,1,48.872684
+1,3,real_answer/644,119,1,48.882407
+1,3,real_answer/881,98,1,48.507755
+1,3,fictional_answer/1362,115,1,48.564712
+1,3,entity_centric_benchmark/2249,118,1,49.83828
+1,3,fictional_all/1514,132,1,49.02961
+1,3,fictional_answer/1723,70,1,48.174343
+1,3,fictional_all/1979,119,1,48.857033
+1,3,fictional_all/1603,226,1,49.103839
+1,3,entity_centric_benchmark/54,239,1,49.595871
+1,3,fictional_answer/34,132,1,48.836268
+1,3,entity_centric_benchmark/1586,70,1,48.138907
+1,3,fictional_answer/1152,140,1,49.001244
+1,3,fictional_answer/54,239,1,49.181286
+1,3,fictional_all/1144,150,1,49.098365
+1,3,fictional_all/34,146,1,49.286274
+1,3,entity_centric_benchmark/1563,31,1,48.560011
+1,3,fictional_answer/2506,82,1,48.487648
+1,3,fictional_answer/1603,188,1,49.264273
+1,3,fictional_all/877,119,1,49.214131
+1,3,fictional_all/646,105,1,49.19024
+1,3,entity_centric_benchmark/1887,148,1,49.267403
+1,3,fictional_all/980,64,1,47.936423
+1,3,real_answer/1065,144,1,48.859443
+1,3,real_answer/1144,137,1,49.373217
+1,3,fictional_answer/873,100,1,48.834383
+1,3,real_answer/1407,24,1,47.677534
+1,3,fictional_answer/97,169,1,49.210631
+1,3,fictional_all/1643,130,1,48.822616
+1,3,fictional_all/1992,243,1,49.612047
+1,3,fictional_all/56,112,1,48.325379
+1,3,real_answer/1802,70,1,48.213166
+1,3,real_answer/2252,140,1,49.038494
+1,3,fictional_all/886,87,1,48.467453
+1,3,entity_centric_benchmark/881,97,1,48.629681
+1,3,entity_centric_benchmark/1966,258,1,49.928746
+1,3,entity_centric_benchmark/1723,69,1,48.561083
+1,3,real_answer/118,179,1,53.875478
+1,3,real_answer/447,225,1,50.215797
+1,3,real_answer/1784,68,1,48.433405
+1,3,real_answer/934,137,1,48.983854
+1,3,fictional_answer/147,87,1,48.419817
+1,3,entity_centric_benchmark/1590,181,1,49.144979
+1,3,real_answer/646,93,1,48.529334
+1,3,real_answer/2631,107,1,48.611359
+1,3,fictional_answer/1280,23,1,47.919526
+1,3,fictional_answer/2258,73,1,48.298309
+1,3,fictional_all/562,116,1,48.693682
+1,3,entity_centric_benchmark/1979,102,1,48.689299
+1,3,fictional_all/499,238,1,49.346216
+1,3,entity_centric_benchmark/2475,123,1,49.112229
+1,3,fictional_answer/1590,192,1,48.530873
+1,3,fictional_answer/541,181,1,49.122197
+1,3,fictional_all/1137,78,1,48.454824
+1,3,entity_centric_benchmark/10,65,1,48.053662
+1,3,fictional_answer/1494,108,1,48.54223
+1,3,fictional_answer/734,137,1,48.847862
+1,3,real_answer/396,101,1,48.674874
+1,3,entity_centric_benchmark/734,125,1,48.66745
+1,3,real_answer/1189,145,1,48.975278
+1,3,entity_centric_benchmark/753,187,1,48.970355
+1,3,entity_centric_benchmark/886,79,1,48.431718
+1,3,real_answer/2103,147,1,48.918689
+1,3,real_answer/2249,110,1,48.760517
+1,3,real_answer/280,163,1,49.375401
+1,3,entity_centric_benchmark/562,102,1,49.147006
+1,3,real_answer/1594,134,1,48.978684
+1,3,real_answer/593,57,1,48.616141
+1,3,real_answer/1942,91,1,48.510136
+1,3,real_answer/1234,87,1,48.457888
+1,3,fictional_all/714,399,1,52.532643
+1,3,fictional_answer/2249,127,1,48.904615
+1,3,real_answer/2506,82,1,48.298458
+1,3,fictional_all/1980,65,1,48.127592
+1,3,fictional_answer/1113,144,1,48.817779
+1,3,fictional_all/2036,76,1,48.438001
+1,3,real_answer/1152,136,1,48.777199
+1,3,fictional_all/1339,81,1,48.44753
+1,3,entity_centric_benchmark/1931,253,1,49.679202
+1,3,fictional_answer/2348,131,1,49.033164
+1,3,entity_centric_benchmark/1408,101,1,48.500188
+1,3,entity_centric_benchmark/392,138,1,48.980523
+1,3,fictional_all/54,250,1,49.568444
+1,3,fictional_answer/2278,105,1,48.650629
+1,3,real_answer/1779,67,1,48.385675
+1,3,fictional_all/1216,180,1,49.259632
+1,3,entity_centric_benchmark/56,91,1,48.353017
+1,3,fictional_all/1113,151,1,49.371416
+1,3,real_answer/886,80,1,48.110659
+1,3,entity_centric_benchmark/336,125,1,48.533662
+1,3,fictional_answer/685,274,1,49.790845
+1,3,fictional_answer/2044,78,1,48.419412
+1,3,real_answer/908,81,1,48.505034
+1,3,entity_centric_benchmark/174,228,1,49.016681
+1,3,real_answer/1140,93,1,48.568247
+1,3,entity_centric_benchmark/1141,177,1,64.157276
+1,3,real_answer/2566,169,1,48.594399
+1,3,fictional_all/1467,143,1,47.923466
+1,3,real_answer/2270,177,1,48.141908
+1,3,entity_centric_benchmark/1721,78,1,47.295537
+1,3,fictional_answer/287,199,1,48.081853
+1,3,fictional_all/1667,263,1,48.867581
+1,3,fictional_all/798,111,1,47.561896
+1,3,fictional_answer/2036,74,1,47.268984
+1,3,fictional_answer/371,149,1,48.073677
+1,3,real_answer/341,90,1,47.435753
+1,3,fictional_all/1128,156,1,48.094677
+1,3,fictional_answer/2475,123,1,47.636372
+1,3,entity_centric_benchmark/1461,89,1,47.449498
+1,3,fictional_all/1362,122,1,47.627656
+1,3,entity_centric_benchmark/631,99,1,47.517318
+1,3,real_answer/859,84,1,47.34416
+1,3,fictional_answer/1777,116,1,47.4973
+1,3,fictional_all/353,106,1,47.485829
+1,3,fictional_answer/2298,165,1,48.128776
+1,3,fictional_all/873,105,1,47.315141
+1,3,fictional_all/2389,131,1,47.688793
+1,3,fictional_answer/753,192,1,47.552695
+1,3,entity_centric_benchmark/1608,130,1,47.541578
+1,3,entity_centric_benchmark/499,199,1,47.943273
+1,3,real_answer/155,158,1,47.89685
+1,3,fictional_all/334,244,1,48.185273
+1,3,fictional_all/1903,128,1,46.944489
+1,3,fictional_all/1181,346,1,49.361853
+1,3,entity_centric_benchmark/1110,128,1,46.996483
+1,3,fictional_all/1527,245,1,48.596765
+1,3,fictional_answer/2291,68,1,47.064629
+1,3,real_answer/720,308,1,49.109258
+1,3,real_answer/302,128,1,46.939195
+1,3,entity_centric_benchmark/2326,47,1,47.15391
+1,3,fictional_answer/1384,115,1,47.314179
+1,3,real_answer/2586,143,1,47.852362
+1,3,fictional_all/908,88,1,47.057117
+1,3,entity_centric_benchmark/798,109,1,47.427553
+1,3,real_answer/1970,192,1,47.193178
+1,3,fictional_answer/447,221,1,47.952748
+1,3,fictional_answer/1181,270,1,48.397693
+1,3,fictional_answer/1984,176,1,50.727631
+1,3,fictional_all/1721,85,1,48.430182
+1,3,real_answer/2389,113,1,48.191614
+1,3,real_answer/472,141,1,48.686923
+1,3,real_answer/1695,27,1,47.811566
+1,3,real_answer/1992,208,1,48.040696
+1,3,real_answer/1684,72,1,47.275098
+1,3,entity_centric_benchmark/1643,114,1,48.09118
+1,3,real_answer/2465,226,1,48.394689
+1,3,real_answer/1192,80,1,47.486126
+1,3,fictional_answer/1873,68,1,47.235882
+1,3,entity_centric_benchmark/1384,114,1,48.029629
+1,3,fictional_all/1098,69,1,47.254128
+1,3,entity_centric_benchmark/770,132,1,47.758343
+1,3,fictional_all/15,131,1,47.793976
+1,3,fictional_all/1756,183,1,47.777064
+1,3,real_answer/2620,53,1,47.341466
+1,3,real_answer/978,90,1,47.327874
+1,3,entity_centric_benchmark/1216,160,1,47.870147
+1,3,fictional_answer/1586,70,1,47.151246
+1,3,fictional_all/734,174,1,48.354934
+1,3,fictional_all/2506,82,1,47.273163
+1,3,real_answer/1756,157,1,47.864576
+1,3,real_answer/2208,144,1,47.620013
+1,3,fictional_answer/886,83,1,47.533543
+1,3,entity_centric_benchmark/873,98,1,47.310279
+1,3,fictional_answer/571,50,1,47.434938
+1,3,fictional_answer/1980,60,1,47.316391
+1,3,fictional_all/285,125,1,47.7475
+1,3,entity_centric_benchmark/1137,66,1,47.108654
+1,3,fictional_answer/1040,142,1,48.159167
+1,3,fictional_answer/1721,78,1,47.072774
+1,3,entity_centric_benchmark/1128,141,1,47.907167
+1,3,fictional_all/2044,88,1,47.018497
+1,3,real_answer/353,93,1,47.347417
+1,3,real_answer/392,138,1,47.762172
+1,3,real_answer/287,198,1,47.875855
+1,3,real_answer/299,116,1,47.786531
+1,3,fictional_all/685,298,1,48.897494
+1,3,fictional_answer/714,346,1,49.494927
+1,3,fictional_all/1563,33,1,46.836397
+1,3,entity_centric_benchmark/1895,31,1,48.958154
+1,3,real_answer/1163,328,1,50.12059
+1,3,real_answer/1139,172,1,48.322968
+1,3,fictional_all/1408,123,1,47.791432
+1,3,real_answer/1299,88,1,47.282984
+1,3,entity_centric_benchmark/2348,130,1,47.744936
+1,3,real_answer/1931,252,1,48.664198
+1,3,real_answer/1216,160,1,47.821449
+1,3,real_answer/1494,104,1,47.231796
+1,3,fictional_answer/1141,177,1,48.179402
+1,3,entity_centric_benchmark/685,255,1,48.547291
+1,3,real_answer/571,49,1,47.327419
+1,3,entity_centric_benchmark/934,137,1,47.785624
+1,3,fictional_answer/593,57,1,47.488572
+1,3,entity_centric_benchmark/1745,62,1,47.258138
+1,3,fictional_all/2252,149,1,48.060337
+1,3,entity_centric_benchmark/2506,81,1,47.154076
+1,3,entity_centric_benchmark/2243,186,1,47.968564
+1,3,fictional_all/1895,35,1,47.370263
+1,3,fictional_all/2298,189,1,47.801691
+1,3,fictional_all/1494,122,1,47.70117
+1,3,entity_centric_benchmark/2258,71,1,47.242137
+1,3,entity_centric_benchmark/281,134,1,47.622054
+1,3,fictional_answer/1931,254,1,48.000561
+1,3,real_answer/271,114,1,47.586402
+1,3,fictional_answer/1563,31,1,47.114411
+1,3,fictional_all/175,105,1,47.503856
+1,3,fictional_answer/1756,156,1,48.029027
+1,3,fictional_answer/562,102,1,47.50696
+1,3,fictional_all/1040,180,1,48.130058
+1,3,fictional_answer/2326,48,1,46.912821
+1,3,fictional_all/709,228,1,48.131441
+1,3,fictional_answer/392,139,1,47.90442
+1,3,fictional_answer/1992,216,1,47.80904
+1,3,entity_centric_benchmark/1339,80,1,46.950097
+1,3,fictional_all/1873,72,1,46.992383
+1,3,entity_centric_benchmark/646,89,1,47.292141
+1,3,fictional_all/147,94,1,47.216791
+1,3,fictional_answer/631,99,1,47.543968
+1,3,entity_centric_benchmark/1980,60,1,47.199497
+1,3,entity_centric_benchmark/2278,98,1,48.014711
+1,3,real_answer/54,243,1,48.512809
+1,3,fictional_answer/908,82,1,47.451339
+1,3,entity_centric_benchmark/2044,78,1,47.248171
+1,3,real_answer/541,181,1,47.979529
+1,3,fictional_answer/798,109,1,47.566703
+1,3,entity_centric_benchmark/1903,121,1,47.762137
+1,3,entity_centric_benchmark/285,122,1,47.616056
+1,3,fictional_answer/1234,84,1,47.241472
+1,3,fictional_all/281,151,1,48.118959
+1,3,entity_centric_benchmark/353,89,1,47.348402
+1,3,real_answer/428,233,1,48.093169
+1,3,fictional_all/1887,164,1,48.173601
+1,3,fictional_answer/353,91,1,47.745121
+1,3,fictional_answer/1608,130,1,48.156234
+1,3,fictional_answer/2243,186,1,48.215987
+1,3,fictional_all/1608,148,1,48.174635
+1,3,fictional_answer/1527,173,1,48.429197
+1,3,entity_centric_benchmark/1494,106,1,47.390071
+1,3,entity_centric_benchmark/705,300,1,49.266775
+1,3,real_answer/2388,95,1,47.525229
+1,3,real_answer/334,214,1,48.119058
+1,3,real_answer/1307,119,1,47.728112
+1,3,fictional_all/2258,88,1,47.228991
+1,3,real_answer/1592,108,1,47.667037
+1,3,entity_centric_benchmark/1756,154,1,47.677088
+1,3,entity_centric_benchmark/2252,136,1,47.666461
+1,3,fictional_all/2243,217,1,48.051064
+1,3,entity_centric_benchmark/1786,114,1,47.613198
+1,3,fictional_answer/1979,102,1,47.425545
+1,3,entity_centric_benchmark/980,61,1,47.406032
+1,3,fictional_all/97,181,1,48.100944
+1,3,entity_centric_benchmark/714,346,1,49.600324
+1,3,fictional_all/1461,90,1,47.311041
+1,3,fictional_all/2348,163,1,48.173368
+1,3,fictional_all/705,367,1,49.30819
+1,3,entity_centric_benchmark/1514,108,1,47.608592
+1,3,entity_centric_benchmark/341,88,1,47.290477
+1,3,fictional_all/1234,95,1,47.366346
+1,3,real_answer/2348,130,1,47.507435
+1,3,fictional_answer/1216,160,1,47.84861
+1,3,real_answer/980,60,1,49.404908
+1,3,fictional_all/1586,70,1,47.818948
+1,3,fictional_answer/1408,105,1,47.597588
+1,3,fictional_all/1384,127,1,47.633198
+1,3,real_answer/2460,267,1,48.845839
+1,3,entity_centric_benchmark/1527,166,1,48.148186
+1,3,real_answer/1503,213,1,48.131507
+1,3,fictional_answer/1887,152,1,47.808291
+1,3,real_answer/1149,175,1,48.095608
+1,3,fictional_all/1590,225,1,47.817211
+1,3,entity_centric_benchmark/877,110,1,47.632778
+1,3,entity_centric_benchmark/2036,72,1,47.018038
+1,3,fictional_all/1152,152,1,47.582166
+1,3,fictional_all/336,141,1,47.855261
+1,3,real_answer/2081,76,1,47.628661
+1,3,fictional_all/2475,131,1,47.584421
+1,3,fictional_answer/1903,118,1,47.505641
+1,3,real_answer/1661,87,1,47.216131
+1,3,fictional_all/541,200,1,47.332101
+1,3,fictional_all/881,109,1,47.557188
+1,3,fictional_answer/1643,116,1,47.485102
+1,3,fictional_answer/1966,259,1,48.726033
+1,3,fictional_all/2278,111,1,47.525596
+1,3,fictional_answer/1128,141,1,47.826467
+1,3,fictional_answer/1137,68,1,47.107841
+1,3,fictional_answer/646,89,1,47.299872
+1,3,fictional_all/631,116,1,47.43212
+1,3,fictional_answer/877,110,1,47.330106
+1,3,real_answer/120,107,1,47.414628
+1,3,fictional_all/10,84,1,47.101782
+1,3,fictional_all/571,56,1,46.901252
+1,3,real_answer/2170,37,1,47.387408
+1,3,fictional_answer/980,61,1,47.241742
+1,3,fictional_all/392,147,1,47.914291
+1,3,fictional_all/341,97,1,47.327768
+1,3,entity_centric_benchmark/287,198,1,47.96327
+1,3,entity_centric_benchmark/2298,159,1,47.842575
+1,3,fictional_answer/281,134,1,47.399684
+1,3,fictional_answer/705,312,1,48.476188
+1,3,real_answer/2006,123,1,47.460863
+1,3,real_answer/1667,231,1,47.967985
+1,3,fictional_answer/1110,130,1,48.443247
+1,3,real_answer/2016,188,1,47.848554
+1,3,fictional_all/2249,141,1,47.634872
+1,3,real_answer/937,217,1,48.13568
+1,3,fictional_answer/1461,89,1,47.293322
+1,3,fictional_answer/341,89,1,47.169703
+8,1,fictional_all/56 entity_centric_benchmark/1721 fictional_all/2252 fictional_answer/1721 fictional_answer/1098 fictional_answer/1563 entity_centric_benchmark/1280 real_answer/1408,637,8,54.390814
+8,1,entity_centric_benchmark/56 entity_centric_benchmark/1461 fictional_all/709 fictional_answer/631 real_answer/1407 real_answer/1931 real_answer/341 entity_centric_benchmark/877,983,8,61.469242
+8,1,real_answer/1695 fictional_all/753 fictional_all/1514 fictional_answer/2298 real_answer/118 fictional_answer/1992 fictional_answer/685 entity_centric_benchmark/2348,1360,8,67.638116
+8,1,entity_centric_benchmark/881 fictional_answer/499 fictional_all/1152 fictional_answer/1786 fictional_all/934 real_answer/287 fictional_answer/1667 fictional_answer/1887,1309,8,58.183509
+8,1,fictional_answer/1339 real_answer/1140 entity_centric_benchmark/1234 fictional_answer/1527 real_answer/1992 fictional_all/1745 fictional_answer/714 fictional_all/34,1198,8,90.242221
+8,1,fictional_all/10 entity_centric_benchmark/1980 fictional_answer/2326 entity_centric_benchmark/1931 entity_centric_benchmark/714 fictional_all/1903 real_answer/2252 fictional_all/1362,1181,8,90.319851
+8,1,entity_centric_benchmark/798 fictional_answer/10 real_answer/1299 entity_centric_benchmark/1137 fictional_answer/980 entity_centric_benchmark/2036 fictional_all/1756 fictional_all/886,736,8,55.351681
+8,1,fictional_answer/1723 fictional_all/2278 real_answer/1307 fictional_all/1527 fictional_all/1723 entity_centric_benchmark/734 real_answer/2465 fictional_answer/2249,1098,8,61.670899
+8,1,entity_centric_benchmark/934 real_answer/934 entity_centric_benchmark/1339 real_answer/1270 fictional_all/1786 real_answer/431 real_answer/1144 fictional_all/2326,877,8,54.223264
+8,1,fictional_all/281 fictional_answer/1234 fictional_all/593 entity_centric_benchmark/447 entity_centric_benchmark/873 fictional_all/2258 fictional_all/1040 real_answer/1984,1064,8,56.739128
+8,1,fictional_answer/2044 real_answer/334 real_answer/1802 real_answer/54 fictional_answer/56 fictional_all/15 fictional_answer/1984 real_answer/1152,1140,8,61.10145
+8,1,entity_centric_benchmark/1643 real_answer/1210 real_answer/593 entity_centric_benchmark/2249 real_answer/937 fictional_answer/1467 fictional_answer/908 entity_centric_benchmark/541,1013,8,55.691344
+8,1,real_answer/447 entity_centric_benchmark/1141 fictional_all/353 entity_centric_benchmark/1514 entity_centric_benchmark/1586 real_answer/2208 fictional_answer/1980 entity_centric_benchmark/1040,1027,8,56.843107
+8,1,real_answer/2389 fictional_answer/877 fictional_all/2475 real_answer/396 entity_centric_benchmark/341 real_answer/571 fictional_answer/147 real_answer/2258,752,8,53.411956
+8,1,real_answer/908 fictional_answer/1144 fictional_all/1980 real_answer/147 fictional_answer/1966 fictional_all/845 fictional_answer/1643 fictional_answer/2243,997,8,65.823926
+8,1,fictional_all/877 real_answer/1052 fictional_answer/392 fictional_all/1280 real_answer/336 fictional_all/2249 entity_centric_benchmark/1467 fictional_all/1887,960,8,54.902139
+8,1,real_answer/2270 fictional_all/1590 fictional_answer/336 fictional_all/734 real_answer/1149 entity_centric_benchmark/2506 entity_centric_benchmark/1563 fictional_all/1966,1271,8,69.313464
+8,1,entity_centric_benchmark/1362 fictional_all/2389 real_answer/1592 fictional_answer/2475 entity_centric_benchmark/1152 entity_centric_benchmark/371 real_answer/1192 fictional_answer/54,1081,8,58.429663
+8,1,fictional_all/2044 real_answer/155 real_answer/2249 entity_centric_benchmark/1110 fictional_all/1128 fictional_all/1873 fictional_answer/934 real_answer/2081,927,8,54.699231
+8,1,fictional_answer/2252 real_answer/1661 entity_centric_benchmark/1603 real_answer/5 entity_centric_benchmark/1098 entity_centric_benchmark/2278 entity_centric_benchmark/705 real_answer/1163,1329,8,84.277791
+8,1,entity_centric_benchmark/1984 fictional_all/1098 fictional_all/685 real_answer/2170 entity_centric_benchmark/2389 fictional_answer/2506 fictional_all/1777 fictional_answer/2036,983,8,71.791682
+8,1,fictional_all/705 entity_centric_benchmark/1128 entity_centric_benchmark/1873 fictional_answer/1040 entity_centric_benchmark/1745 fictional_answer/34 fictional_all/1113 fictional_answer/1745,1121,8,96.970326
+8,1,fictional_answer/886 real_answer/2620 real_answer/103 fictional_answer/1280 real_answer/299 real_answer/1966 fictional_all/881 real_answer/1942,814,8,64.525559
+8,1,fictional_answer/571 entity_centric_benchmark/770 fictional_answer/1895 entity_centric_benchmark/15 fictional_all/447 fictional_all/2291 entity_centric_benchmark/2475 real_answer/859,847,8,56.804299
+8,1,entity_centric_benchmark/1181 fictional_all/175 fictional_all/1608 entity_centric_benchmark/593 fictional_all/1461 fictional_answer/1979 fictional_answer/2258 entity_centric_benchmark/886,922,8,66.759534
+8,1,entity_centric_benchmark/845 fictional_answer/1931 fictional_all/980 entity_centric_benchmark/908 real_answer/646 real_answer/1684 real_answer/1112 entity_centric_benchmark/2252,929,8,62.536972
+8,1,fictional_answer/1756 fictional_all/873 fictional_all/371 fictional_answer/1586 entity_centric_benchmark/1966 fictional_all/1467 fictional_answer/562 fictional_all/1234,1092,8,64.216561
+8,1,entity_centric_benchmark/1895 fictional_answer/353 real_answer/2103 fictional_answer/175 entity_centric_benchmark/1992 real_answer/1721 fictional_answer/1408 fictional_all/2506,847,8,55.983694
+8,1,entity_centric_benchmark/1216 real_answer/1784 real_answer/1139 entity_centric_benchmark/2326 fictional_all/1667 fictional_answer/845 fictional_answer/1216 fictional_all/147,1030,8,67.155663
+8,1,entity_centric_benchmark/1494 fictional_answer/341 real_answer/1756 fictional_all/1721 fictional_all/285 fictional_answer/1590 fictional_answer/1141 fictional_all/54,1181,8,62.313164
+8,1,fictional_all/1110 real_answer/886 fictional_all/1141 fictional_answer/1494 entity_centric_benchmark/10 fictional_all/287 entity_centric_benchmark/499 real_answer/541,1217,8,56.93069
+8,1,entity_centric_benchmark/336 entity_centric_benchmark/1527 fictional_all/646 fictional_answer/97 real_answer/1231 entity_centric_benchmark/1756 fictional_answer/1603 fictional_all/1984,1255,8,56.19276
+8,1,fictional_answer/287 entity_centric_benchmark/753 real_answer/2566 entity_centric_benchmark/175 fictional_all/541 fictional_all/1339 fictional_all/1408 real_answer/280,1219,8,55.840295
+8,1,fictional_answer/2348 fictional_all/1643 fictional_answer/1384 real_answer/1223 real_answer/2006 entity_centric_benchmark/281 real_answer/428 fictional_all/714,1352,8,107.605062
+8,1,entity_centric_benchmark/34 fictional_answer/174 entity_centric_benchmark/287 entity_centric_benchmark/646 real_answer/1594 entity_centric_benchmark/1723 fictional_answer/646 entity_centric_benchmark/1667,1175,8,57.351034
+8,1,fictional_all/1931 fictional_all/562 fictional_answer/1461 real_answer/1234 fictional_all/2036 entity_centric_benchmark/1408 fictional_answer/15 fictional_answer/1362,965,8,66.178939
+8,1,real_answer/271 fictional_all/1979 fictional_answer/2389 fictional_all/2348 real_answer/2388 fictional_answer/1514 real_answer/978 fictional_answer/593,859,8,56.741533
+8,1,real_answer/2016 real_answer/1503 fictional_answer/1181 fictional_answer/447 real_answer/1189 fictional_all/341 fictional_answer/1128 fictional_all/908,1363,8,67.028422
+8,1,fictional_all/334 fictional_answer/541 fictional_answer/2291 fictional_all/2243 real_answer/2586 entity_centric_benchmark/1903 real_answer/2460 real_answer/353,1334,8,67.970695
+8,1,fictional_all/1603 entity_centric_benchmark/2243 entity_centric_benchmark/2044 real_answer/1065 fictional_answer/705 real_answer/2506 fictional_answer/1152 fictional_answer/798,1277,8,74.801771
+8,1,fictional_answer/1608 real_answer/981 entity_centric_benchmark/709 fictional_answer/1777 fictional_all/97 fictional_answer/334 entity_centric_benchmark/174 real_answer/1723,1433,8,77.73272
+8,1,fictional_all/392 fictional_answer/285 fictional_answer/1113 entity_centric_benchmark/97 real_answer/392 fictional_answer/873 real_answer/2631 fictional_answer/281,1061,8,55.333089
+8,1,fictional_answer/1110 entity_centric_benchmark/1113 entity_centric_benchmark/285 fictional_answer/881 fictional_answer/709 real_answer/644 entity_centric_benchmark/353 fictional_all/1895,924,8,54.904766
+8,1,real_answer/1779 entity_centric_benchmark/2298 fictional_all/1144 real_answer/980 fictional_all/174 real_answer/302 entity_centric_benchmark/980 entity_centric_benchmark/334,1068,8,58.181256
+8,1,entity_centric_benchmark/392 real_answer/472 entity_centric_benchmark/147 entity_centric_benchmark/631 fictional_all/336 fictional_answer/2278 entity_centric_benchmark/1144 entity_centric_benchmark/1979,942,8,53.933178
+8,1,real_answer/1970 entity_centric_benchmark/685 real_answer/720 entity_centric_benchmark/1887 fictional_all/1216 fictional_all/1563 fictional_all/1384 real_answer/1494,1347,8,74.604608
+8,1,fictional_all/1494 fictional_answer/1137 entity_centric_benchmark/1777 fictional_all/798 fictional_answer/371 entity_centric_benchmark/1786 fictional_all/571 fictional_all/499,971,8,57.655843
+8,1,entity_centric_benchmark/571 entity_centric_benchmark/1384 real_answer/2348 real_answer/1216 real_answer/881 fictional_all/2298 real_answer/120 entity_centric_benchmark/1608,977,8,55.672952
+8,1,fictional_answer/1903 entity_centric_benchmark/1590 entity_centric_benchmark/54 fictional_all/1586 fictional_answer/734 entity_centric_benchmark/562 fictional_all/1137 real_answer/1667,1156,8,58.461798
+8,1,fictional_answer/753 fictional_all/631 real_answer/413 entity_centric_benchmark/2258 fictional_all/1992 fictional_all/1181 real_answer/987 fictional_answer/1873,1360,8,90.602705
+8,2,entity_centric_benchmark/2249 fictional_answer/2258 fictional_answer/1152 real_answer/1192 real_answer/2270 entity_centric_benchmark/285 fictional_all/1144 fictional_all/334,1104,8,60.6046
+8,2,entity_centric_benchmark/175 fictional_answer/341 fictional_all/1723 fictional_answer/1903 entity_centric_benchmark/336 fictional_answer/541 entity_centric_benchmark/685 real_answer/980,1000,8,63.734087
+8,2,fictional_answer/1992 fictional_all/1756 entity_centric_benchmark/1098 fictional_answer/2506 entity_centric_benchmark/2044 real_answer/1231 entity_centric_benchmark/934 fictional_answer/1144,1050,8,55.984249
+8,2,fictional_all/541 fictional_all/562 real_answer/2389 fictional_all/1643 entity_centric_benchmark/571 entity_centric_benchmark/1494 fictional_all/97 fictional_answer/1128,1036,8,55.913405
+8,2,entity_centric_benchmark/1113 fictional_answer/2389 fictional_answer/1408 real_answer/934 fictional_all/147 fictional_all/2326 fictional_all/2278 entity_centric_benchmark/845,817,8,53.694348
+8,2,fictional_answer/646 real_answer/1992 real_answer/1695 fictional_all/2258 real_answer/2566 fictional_answer/1494 entity_centric_benchmark/1590 entity_centric_benchmark/1339,950,8,55.520259
+8,2,fictional_answer/2252 entity_centric_benchmark/447 entity_centric_benchmark/54 fictional_answer/2298 real_answer/334 fictional_all/10 fictional_answer/2326 fictional_all/2249,1248,8,58.470427
+8,2,fictional_answer/798 real_answer/2016 fictional_answer/1745 fictional_answer/1234 real_answer/644 fictional_all/1110 fictional_all/798 entity_centric_benchmark/1903,951,8,55.285212
+8,2,entity_centric_benchmark/709 fictional_all/353 real_answer/1189 real_answer/1494 entity_centric_benchmark/2252 fictional_all/56 real_answer/103 fictional_all/1098,941,8,55.135063
+8,2,real_answer/1152 fictional_answer/1786 fictional_answer/1887 entity_centric_benchmark/631 real_answer/2620 fictional_all/2291 real_answer/147 fictional_answer/886,797,8,53.823063
+8,2,entity_centric_benchmark/908 fictional_answer/336 real_answer/1234 real_answer/302 real_answer/336 real_answer/2586 fictional_all/734 real_answer/2388,956,8,55.366475
+8,2,entity_centric_benchmark/34 fictional_all/54 real_answer/937 fictional_answer/447 entity_centric_benchmark/281 entity_centric_benchmark/2298 fictional_all/593 fictional_answer/392,1314,8,61.69633
+8,2,fictional_all/571 fictional_all/1362 fictional_answer/97 entity_centric_benchmark/1152 entity_centric_benchmark/734 fictional_all/646 fictional_answer/1895 fictional_answer/1362,859,8,54.773187
+8,2,fictional_all/341 real_answer/2208 fictional_all/2044 fictional_all/881 fictional_answer/714 real_answer/1594 fictional_all/1040 entity_centric_benchmark/980,1159,8,90.166737
+8,2,fictional_all/1461 entity_centric_benchmark/541 entity_centric_benchmark/1777 entity_centric_benchmark/97 real_answer/2465 entity_centric_benchmark/1234 fictional_all/2348 real_answer/859,1108,8,56.68203
+8,2,entity_centric_benchmark/1280 real_answer/593 entity_centric_benchmark/10 fictional_answer/1723 real_answer/392 fictional_all/1514 fictional_all/2243 fictional_answer/371,851,8,56.011316
+8,2,fictional_answer/1667 real_answer/1307 fictional_all/1895 real_answer/155 fictional_all/2475 fictional_all/1527 fictional_answer/877 real_answer/1270,1120,8,61.403993
+8,2,fictional_all/1667 real_answer/978 entity_centric_benchmark/770 fictional_all/2298 fictional_answer/1181 entity_centric_benchmark/2326 fictional_all/1903 fictional_answer/334,1327,8,66.818513
+8,2,fictional_answer/2291 fictional_answer/1216 real_answer/54 real_answer/2460 real_answer/1970 fictional_all/15 real_answer/571 fictional_all/2389,1241,8,68.33075
+8,2,entity_centric_benchmark/1527 fictional_answer/1098 entity_centric_benchmark/1216 real_answer/1065 fictional_answer/175 real_answer/1223 entity_centric_benchmark/1721 entity_centric_benchmark/1408,903,8,54.999193
+8,2,fictional_all/1979 real_answer/428 fictional_answer/147 real_answer/541 fictional_all/685 real_answer/646 real_answer/2170 entity_centric_benchmark/2506,1129,8,72.111811
+8,2,entity_centric_benchmark/1384 fictional_answer/174 fictional_answer/1461 real_answer/413 fictional_answer/1527 fictional_answer/1040 real_answer/280 fictional_answer/1608,1237,8,57.942687
+8,2,fictional_all/371 fictional_answer/1931 fictional_answer/934 real_answer/447 fictional_answer/631 fictional_all/1152 fictional_all/1980 entity_centric_benchmark/1110,1225,8,62.91957
+8,2,fictional_all/1603 entity_centric_benchmark/1992 fictional_answer/709 real_answer/1163 fictional_answer/980 entity_centric_benchmark/1723 entity_centric_benchmark/1461 real_answer/1408,1270,8,84.345158
+8,2,fictional_all/34 real_answer/1966 fictional_all/2036 real_answer/1802 fictional_all/1745 fictional_answer/1756 entity_centric_benchmark/1745 fictional_answer/1966,1095,8,65.849018
+8,2,entity_centric_benchmark/714 fictional_answer/2475 fictional_answer/753 entity_centric_benchmark/1786 entity_centric_benchmark/1040 fictional_answer/1141 fictional_all/873 entity_centric_benchmark/2389,1306,8,90.11879
+8,2,fictional_answer/1643 real_answer/2258 entity_centric_benchmark/798 fictional_all/1586 fictional_answer/1110 fictional_answer/685 fictional_all/281 fictional_answer/54,1162,8,67.167214
+8,2,fictional_answer/1563 entity_centric_benchmark/1966 real_answer/1140 fictional_all/1777 entity_centric_benchmark/1181 real_answer/1144 real_answer/1503 real_answer/987,1269,8,66.896204
+8,2,fictional_all/1494 real_answer/1052 fictional_answer/1777 entity_centric_benchmark/371 fictional_all/285 entity_centric_benchmark/56 real_answer/1210 fictional_answer/1721,911,8,54.346376
+8,2,entity_centric_benchmark/1895 fictional_all/1137 fictional_answer/705 fictional_answer/10 fictional_answer/1590 fictional_all/1590 entity_centric_benchmark/1362 fictional_all/934,1179,8,74.871261
+8,2,fictional_all/175 fictional_all/1873 fictional_answer/1113 real_answer/1592 entity_centric_benchmark/1873 entity_centric_benchmark/2348 fictional_all/1966 fictional_all/1339,986,8,69.174992
+8,2,fictional_answer/734 fictional_answer/1980 fictional_all/980 entity_centric_benchmark/2036 entity_centric_benchmark/15 entity_centric_benchmark/562 entity_centric_benchmark/2278 real_answer/2506,732,8,53.290018
+8,2,fictional_all/1408 entity_centric_benchmark/147 real_answer/271 real_answer/2631 fictional_all/1384 fictional_all/1113 real_answer/2006 entity_centric_benchmark/886,907,8,57.13002
+8,2,entity_centric_benchmark/1467 real_answer/1216 real_answer/341 entity_centric_benchmark/499 fictional_answer/1586 fictional_all/287 real_answer/118 real_answer/431,1175,8,57.359207
+8,2,entity_centric_benchmark/1979 fictional_all/1128 entity_centric_benchmark/2258 fictional_all/1786 entity_centric_benchmark/1984 fictional_all/1984 fictional_answer/593 real_answer/396,985,8,55.93427
+8,2,fictional_all/877 fictional_all/1181 fictional_all/1931 real_answer/1723 fictional_answer/1467 entity_centric_benchmark/1756 fictional_answer/15 entity_centric_benchmark/392,1339,8,90.374071
+8,2,fictional_all/753 fictional_answer/908 fictional_all/392 entity_centric_benchmark/1608 fictional_answer/2249 entity_centric_benchmark/1887 fictional_answer/873 fictional_answer/562,1073,8,58.333765
+8,2,fictional_all/886 real_answer/353 entity_centric_benchmark/1586 real_answer/881 entity_centric_benchmark/873 fictional_answer/1603 entity_centric_benchmark/705 fictional_answer/1137,1002,8,73.210619
+8,2,fictional_all/714 fictional_answer/287 entity_centric_benchmark/353 fictional_all/336 real_answer/1779 real_answer/2249 fictional_all/1467 entity_centric_benchmark/1643,1262,8,107.286819
+8,2,fictional_answer/1984 fictional_answer/499 fictional_answer/285 fictional_all/908 fictional_all/1234 fictional_answer/2044 fictional_answer/353 fictional_answer/1280,872,8,56.39989
+8,2,fictional_all/631 entity_centric_benchmark/1514 fictional_answer/2243 real_answer/2081 fictional_all/2252 fictional_answer/1979 fictional_all/1563 fictional_answer/281,904,8,55.933894
+8,2,fictional_all/1608 real_answer/1756 fictional_answer/1873 fictional_all/174 fictional_all/845 fictional_answer/1384 entity_centric_benchmark/174 fictional_answer/571,1074,8,57.957458
+8,2,entity_centric_benchmark/1137 real_answer/287 real_answer/2103 entity_centric_benchmark/593 entity_centric_benchmark/1667 real_answer/720 real_answer/2348 entity_centric_benchmark/334,1341,8,74.625903
+8,2,real_answer/886 fictional_all/1721 real_answer/472 entity_centric_benchmark/1563 real_answer/1407 fictional_answer/2278 fictional_answer/1339 entity_centric_benchmark/341,634,8,53.276405
+8,2,fictional_all/705 entity_centric_benchmark/2475 entity_centric_benchmark/753 entity_centric_benchmark/881 fictional_all/709 entity_centric_benchmark/877 fictional_answer/34 fictional_all/1887,1408,8,96.683018
+8,2,fictional_all/1141 entity_centric_benchmark/1931 real_answer/1942 real_answer/1299 entity_centric_benchmark/1141 fictional_all/1992 fictional_answer/2036 fictional_answer/2348,1255,8,63.189114
+8,2,real_answer/299 real_answer/1667 entity_centric_benchmark/287 fictional_answer/881 real_answer/1139 real_answer/1661 real_answer/1684 entity_centric_benchmark/1603,1165,8,57.35712
+8,2,fictional_all/1216 real_answer/1721 fictional_all/1280 fictional_answer/845 real_answer/981 entity_centric_benchmark/646 real_answer/1112 real_answer/1984,1099,8,77.016019
+8,2,entity_centric_benchmark/1144 fictional_answer/56 real_answer/1149 real_answer/1784 real_answer/1931 fictional_all/447 fictional_all/2506 entity_centric_benchmark/1128,1183,8,62.050726
+8,2,real_answer/120 fictional_answer/1514 entity_centric_benchmark/2243 fictional_all/499 entity_centric_benchmark/1980 real_answer/2252 real_answer/908 real_answer/5,1050,8,57.227448
+8,3,fictional_answer/1527 entity_centric_benchmark/685 fictional_all/2475 fictional_answer/1895 real_answer/1942 entity_centric_benchmark/447 entity_centric_benchmark/980 fictional_all/886,1050,8,63.436501
+8,3,fictional_all/734 entity_centric_benchmark/1979 fictional_answer/1563 real_answer/978 fictional_all/1216 fictional_all/1040 real_answer/720 entity_centric_benchmark/2475,1188,8,74.427964
+8,3,entity_centric_benchmark/174 real_answer/2103 real_answer/271 fictional_answer/1723 real_answer/2348 entity_centric_benchmark/1903 fictional_all/334 fictional_answer/1234,1138,8,60.374585
+8,3,entity_centric_benchmark/631 fictional_answer/1467 fictional_all/2298 entity_centric_benchmark/2348 fictional_all/499 fictional_answer/1931 fictional_all/1280 entity_centric_benchmark/1514,1174,8,63.039048
+8,3,real_answer/103 real_answer/1992 entity_centric_benchmark/1563 real_answer/859 entity_centric_benchmark/341 fictional_answer/281 entity_centric_benchmark/881 fictional_answer/709,911,8,55.537704
+8,3,fictional_all/1563 entity_centric_benchmark/1234 fictional_all/631 fictional_answer/1514 fictional_answer/1461 entity_centric_benchmark/1467 fictional_answer/753 real_answer/1112,920,8,55.683891
+8,3,fictional_answer/2278 real_answer/431 fictional_all/1603 real_answer/2631 fictional_answer/1339 fictional_answer/1141 entity_centric_benchmark/734 fictional_all/1152,1088,8,56.504633
+8,3,fictional_all/845 real_answer/396 real_answer/5 real_answer/646 fictional_answer/1590 real_answer/934 entity_centric_benchmark/753 fictional_all/341,1008,8,55.009581
+8,3,fictional_answer/2348 entity_centric_benchmark/770 entity_centric_benchmark/56 fictional_all/2389 real_answer/1784 entity_centric_benchmark/1339 entity_centric_benchmark/1586 fictional_all/2291,773,8,53.955828
+8,3,entity_centric_benchmark/15 entity_centric_benchmark/2278 entity_centric_benchmark/336 fictional_answer/2326 fictional_all/1723 fictional_all/2506 entity_centric_benchmark/562 real_answer/1234,734,8,54.145266
+8,3,entity_centric_benchmark/1887 fictional_answer/1966 fictional_all/1128 entity_centric_benchmark/1966 fictional_all/1461 fictional_all/392 entity_centric_benchmark/1723 fictional_answer/873,1227,8,79.656667
+8,3,fictional_answer/499 entity_centric_benchmark/1756 fictional_answer/1608 fictional_answer/2044 fictional_answer/2291 entity_centric_benchmark/147 fictional_answer/2249 real_answer/937,1056,8,57.008602
+8,3,entity_centric_benchmark/714 fictional_all/1141 entity_centric_benchmark/798 real_answer/1984 fictional_answer/34 fictional_answer/541 fictional_all/1984 fictional_answer/1756,1493,8,103.408557
+8,3,real_answer/2465 entity_centric_benchmark/1216 fictional_all/1514 fictional_answer/2258 fictional_all/1979 fictional_answer/341 real_answer/1139 fictional_answer/705,1283,8,75.096962
+8,3,fictional_all/685 fictional_all/877 fictional_all/934 entity_centric_benchmark/2036 real_answer/644 fictional_all/873 real_answer/1802 entity_centric_benchmark/1745,1001,8,71.772438
+8,3,real_answer/1163 fictional_answer/1110 fictional_answer/1873 real_answer/2016 fictional_all/1098 fictional_all/571 fictional_answer/1137 entity_centric_benchmark/10,972,8,83.614221
+8,3,fictional_all/1931 fictional_answer/646 real_answer/1223 fictional_answer/175 fictional_answer/1887 fictional_answer/336 entity_centric_benchmark/371 real_answer/1779,1031,8,66.040048
+8,3,fictional_all/1966 entity_centric_benchmark/1110 fictional_answer/1384 entity_centric_benchmark/908 fictional_all/1980 fictional_all/881 real_answer/2170 fictional_answer/1216,974,8,68.662663
+8,3,entity_centric_benchmark/175 real_answer/120 fictional_answer/2298 real_answer/908 fictional_all/1181 fictional_answer/2252 fictional_all/753 entity_centric_benchmark/705,1469,8,90.679296
+8,3,fictional_all/798 fictional_answer/1586 real_answer/2586 real_answer/341 fictional_all/15 fictional_answer/1667 entity_centric_benchmark/1408 fictional_all/1992,1124,8,61.335726
+8,3,fictional_answer/334 entity_centric_benchmark/2298 real_answer/980 real_answer/447 real_answer/1966 fictional_all/447 fictional_answer/1721 fictional_all/1777,1364,8,64.638128
+8,3,entity_centric_benchmark/646 fictional_all/2252 fictional_all/1137 entity_centric_benchmark/392 entity_centric_benchmark/285 fictional_all/1408 fictional_answer/1040 fictional_answer/371,990,8,55.851893
+8,3,entity_centric_benchmark/334 fictional_all/714 real_answer/334 entity_centric_benchmark/1494 fictional_all/1590 real_answer/353 real_answer/1192 fictional_all/2258,1411,8,108.271089
+8,3,fictional_all/1494 real_answer/155 real_answer/413 real_answer/2566 entity_centric_benchmark/1527 real_answer/2208 real_answer/1307 fictional_answer/56,1163,8,57.65449
+8,3,fictional_answer/881 fictional_all/1643 real_answer/2506 real_answer/2388 fictional_answer/571 fictional_answer/287 fictional_answer/1113 fictional_all/705,1168,8,97.206075
+8,3,entity_centric_benchmark/1980 real_answer/2252 fictional_answer/1643 fictional_answer/1980 real_answer/118 fictional_answer/845 real_answer/2389 entity_centric_benchmark/593,789,8,56.24222
+8,3,fictional_answer/1152 fictional_all/1113 real_answer/1299 entity_centric_benchmark/934 fictional_all/2348 fictional_all/1903 fictional_all/174 fictional_answer/10,1114,8,58.180872
+8,3,entity_centric_benchmark/1461 fictional_all/593 entity_centric_benchmark/1777 entity_centric_benchmark/1141 real_answer/280 entity_centric_benchmark/1384 real_answer/2270 fictional_all/1467,1038,8,57.046983
+8,3,fictional_all/562 real_answer/1667 entity_centric_benchmark/2258 entity_centric_benchmark/1895 fictional_all/1527 real_answer/302 fictional_all/646 real_answer/1661,1014,8,61.369036
+8,3,fictional_answer/734 entity_centric_benchmark/1040 real_answer/1407 fictional_answer/1128 entity_centric_benchmark/1113 real_answer/147 fictional_all/10 real_answer/472,888,8,69.519949
+8,3,fictional_all/1339 fictional_answer/2389 entity_centric_benchmark/499 real_answer/2620 fictional_all/908 real_answer/1592 fictional_all/281 entity_centric_benchmark/877,903,8,56.791097
+8,3,entity_centric_benchmark/1152 real_answer/2006 fictional_all/1586 entity_centric_benchmark/1931 fictional_answer/54 fictional_all/1110 real_answer/299 entity_centric_benchmark/353,1183,8,63.389328
+8,3,fictional_answer/798 real_answer/1140 fictional_answer/2036 fictional_answer/1494 fictional_all/1745 real_answer/1684 entity_centric_benchmark/2326 fictional_answer/1181,841,8,66.791335
+8,3,entity_centric_benchmark/97 entity_centric_benchmark/1362 fictional_all/287 fictional_answer/2243 fictional_answer/1098 fictional_all/1234 real_answer/1231 entity_centric_benchmark/2249,1134,8,57.987527
+8,3,fictional_all/541 fictional_all/1384 real_answer/428 fictional_answer/1777 fictional_answer/447 fictional_answer/685 entity_centric_benchmark/1608 entity_centric_benchmark/2389,1413,8,67.551984
+8,3,real_answer/1931 fictional_all/285 fictional_answer/1992 fictional_answer/886 real_answer/1152 fictional_answer/147 fictional_answer/714 entity_centric_benchmark/54,1484,8,90.925819
+8,3,real_answer/336 fictional_all/2326 entity_centric_benchmark/541 fictional_all/1873 fictional_answer/1984 fictional_all/54 real_answer/541 entity_centric_benchmark/571,1083,8,62.11375
+8,3,entity_centric_benchmark/34 entity_centric_benchmark/1128 fictional_all/1756 real_answer/987 fictional_all/2044 entity_centric_benchmark/1590 real_answer/1065 fictional_all/2249,1141,8,57.035755
+8,3,real_answer/1756 entity_centric_benchmark/1098 fictional_answer/1745 fictional_answer/1786 fictional_all/371 real_answer/981 fictional_answer/1362 real_answer/1503,1205,8,77.468539
+8,3,fictional_all/1786 fictional_all/2036 entity_centric_benchmark/1721 real_answer/571 fictional_all/1887 fictional_all/1362 fictional_answer/934 real_answer/1721,841,8,55.905816
+8,3,fictional_answer/15 fictional_answer/353 entity_centric_benchmark/2506 entity_centric_benchmark/281 entity_centric_benchmark/2044 fictional_answer/1903 fictional_all/175 fictional_answer/980,790,8,55.241495
+8,3,fictional_all/353 fictional_answer/1408 fictional_all/97 real_answer/1270 fictional_all/34 fictional_answer/2506 real_answer/2258 fictional_answer/97,949,8,56.713153
+8,3,entity_centric_benchmark/709 real_answer/1149 real_answer/886 fictional_answer/392 fictional_answer/1280 fictional_all/980 real_answer/593 fictional_all/1895,761,8,56.454281
+8,3,fictional_answer/908 real_answer/1210 entity_centric_benchmark/2252 entity_centric_benchmark/2243 entity_centric_benchmark/1984 entity_centric_benchmark/1181 fictional_answer/631 fictional_all/1721,1147,8,66.927145
+8,3,real_answer/2249 real_answer/287 real_answer/54 entity_centric_benchmark/845 real_answer/1594 fictional_answer/877 real_answer/392 entity_centric_benchmark/1992,1207,8,61.205476
+8,3,real_answer/881 real_answer/1970 entity_centric_benchmark/287 fictional_answer/1979 real_answer/1723 real_answer/2081 real_answer/1408 entity_centric_benchmark/1786,950,8,57.094689
+8,3,fictional_all/2243 real_answer/1695 real_answer/1144 fictional_all/56 fictional_all/336 entity_centric_benchmark/886 fictional_all/1608 real_answer/1189,1006,8,57.265854
+8,3,fictional_all/1667 fictional_all/709 real_answer/2460 fictional_all/1144 entity_centric_benchmark/1643 entity_centric_benchmark/1137 fictional_all/147 entity_centric_benchmark/1667,1413,8,68.094813
+8,3,fictional_answer/1144 entity_centric_benchmark/873 entity_centric_benchmark/1873 fictional_answer/285 fictional_answer/174 entity_centric_benchmark/1144 entity_centric_benchmark/1280 real_answer/1494,912,8,57.457206
+8,3,real_answer/1216 fictional_answer/593 entity_centric_benchmark/1603 fictional_all/2278 fictional_answer/1603 real_answer/1052 fictional_answer/2475 fictional_answer/562,1045,8,56.524958

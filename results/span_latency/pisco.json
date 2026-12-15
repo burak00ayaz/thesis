@@ -1,0 +1,14 @@
+{
+  "gpu": "Tesla V100-PCIE-16GB",
+  "torch": "2.13.0+cu126",
+  "cuda": "12.6",
+  "transformers": "5.14.1",
+  "cpu_threads": 4,
+  "reader": "deepset/deberta-v3-large-squad2",
+  "revision": "ff971b7ff7946434a93edc8271fa4de35eab29f7",
+  "budget": 14,
+  "decoder_mib": 13980.8056640625,
+  "joint_resident_mib": 14809.31396484375,
+  "different_from_saved": 0,
+  "joint_peak_mib": 14931.373046875
+}

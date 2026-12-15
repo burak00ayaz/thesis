@@ -1,0 +1,19 @@
+{
+  "gpu": "Tesla V100-PCIE-16GB",
+  "torch": "2.13.0+cu126",
+  "cuda": "12.6",
+  "transformers": "5.14.1",
+  "cpu_threads": 4,
+  "reader": "deepset/deberta-v3-large-squad2",
+  "revision": "ff971b7ff7946434a93edc8271fa4de35eab29f7",
+  "budget": 14,
+  "init_ms": 5599.026281,
+  "repeats": 3,
+  "warmup_batches": 20,
+  "dtype": "torch.float16",
+  "parameters": 434014210,
+  "resident_mib": 827.82080078125,
+  "mean_reader_tokens": 134.9025,
+  "total_windows": 400,
+  "multi_window_queries": 0
+}

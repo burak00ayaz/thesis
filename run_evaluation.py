@@ -19,6 +19,9 @@ def evaluate(path, experiment, original_path, limit=None, *, qid_policy=QidPolic
     if limit is not None:
         entries = entries[:limit]
     print(f"\n{path}")
+    costs = [row["experiment_specific"].get("lexical_side_channel_tokens") for row in entries]
+    if costs and all(cost is not None for cost in costs):
+        print(f"Side-channel tokens per question: mean {sum(costs) / len(costs):.2f}, max {max(costs)}")
     if experiment == BenchmarkExperiment.ENTITY_CENTRIC:
         print_accuracy("General accuracy", entries)
         by_type = defaultdict(list)
@@ -54,7 +57,7 @@ def main():
             for model in ([args.model] if args.model else Model):
                 path = args.results_db or benchmark_results_path(
                     dataset, model, experiment, args.side_channel, args.side_channel_rate,
-                    context_mode=args.context_mode, qid_policy=args.qid_policy,
+                    budget=args.side_channel_budget, context_mode=args.context_mode, qid_policy=args.qid_policy,
                 )
                 if not path.is_file():
                     continue
@@ -62,7 +65,7 @@ def main():
                 original_path = benchmark_results_path(
                     dataset, model, BenchmarkExperiment.ENTITY_CENTRIC,
                     args.side_channel, args.side_channel_rate,
-                    context_mode=args.context_mode, qid_policy=args.qid_policy,
+                    budget=args.side_channel_budget, context_mode=args.context_mode, qid_policy=args.qid_policy,
                 )
                 try:
                     evaluate(path, experiment, original_path, limit=args.limit, qid_policy=args.qid_policy)

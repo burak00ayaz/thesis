@@ -12,17 +12,62 @@ Run the benchmark from the repository root with the project environment. Use the
 | --- | --- | --- |
 | `--model` or `--model-name` | `mistral`, `pisco`, `xrag` | `mistral` |
 | `--dataset` | `squad`, `nq` | `squad` |
-| `--experiment` or `--experiment-name` | `entity-centric-benchmark`, `fictional_all`, `fictional_answer`, `real_answer` | `entity-centric-benchmark` |
-| `--side-channel` or `--side-channel-method` | `none`, `spacy_lsc`, `gliner_lsc`, `lingua_lsc` | `none` |
+| `--experiment` or `--experiment-name` | `entity_centric_benchmark`, `fictional_all`, `fictional_answer`, `real_answer` | `entity_centric_benchmark` |
+| `--side-channel` or `--side-channel-method` | `none`, `spacy_lsc`, `gliner_lsc`, `lingua_lsc`, `span_lsc`, `span_offline` | `none` |
 | `--context-mode` | `passage`, `side-channel-only`, `closed-book` | `passage` |
 | `--side-channel-rate` | A fraction greater than 0 and at most 1, only with `lingua_lsc` | `0.25` when Lingua is selected |
+| `--side-channel-budget` | Positive integer with `span_lsc` or `span_offline` | `14` online, `64` offline |
+| `--side-channel-index` | Prebuilt SQLite index for `span_offline` | `results/span_offline/index.sqlite` |
 | `--limit` | Positive integer | All eligible entries |
 | `--output-db` | Path to the SQLite results file | Generated path under `results/<dataset>/` |
 | `--continue` | Resume the selected results database | Off |
 
 The entity-centric benchmark uses the validated original triplets. `fictional_all` replaces all mapped entities with fictional entities. `fictional_answer` replaces only the answer entity with a fictional entity, and `real_answer` replaces it with a real entity. These three experiments read `dataset_augmentation/data/<dataset>_<experiment>.sqlite`. The supplied augmentation files are for `nq`.
 
-The runner prepends side-channel text to the question and supplies the passage through the selected model's usual context input. spaCy and GLiNER provide entity lists. LLMLingua-2 supplies compressed passage text. Its rate is a target retention fraction, so `0.33` requests roughly one-third of the input tokens.
+The runner supplies the passage through the selected model's usual context input. The passage-only channels prepend their text to the question. spaCy and GLiNER provide entity lists. LLMLingua-2 supplies compressed passage text. Its rate is a target retention fraction, so `0.33` requests roughly one-third of the input tokens.
+
+### SPAN Offline
+
+`span_offline` selects short, verbatim excerpts using only the passage. A small classifier trained on answer spans estimates which words are likely to be useful across possible questions. The indexer groups these words into phrases, retains nearby clues and stores them in passage order. PISCO and xRAG reuse the same text. In Mistral's `side-channel-only` mode the stored text is the entire context.
+
+```bash
+# Index the four NQ experiments and original SQuAD once. Reruns skip existing passages.
+.venv/bin/python -m experiments.index_spans
+.venv/bin/python run_benchmark.py --dataset nq --experiment fictional_answer \
+  --model pisco --side-channel span_offline
+.venv/bin/python run_evaluation.py --dataset nq --experiment fictional_answer \
+  --model pisco --side-channel span_offline
+```
+
+The default compact variant gave the highest PISCO accuracy in the [paired study](results/span_offline/README.md). The entity-first variant scored highest for xRAG. It reserves space for names and quantities before adding nearby words. Both indexes are provided. To use the second variant, select its index and a separate output file.
+
+```bash
+.venv/bin/python -m experiments.index_spans --packing entities --index results/span_offline/entities/index.sqlite
+.venv/bin/python run_benchmark.py --dataset nq --experiment fictional_answer \
+  --model xrag --side-channel span_offline --side-channel-index results/span_offline/entities/index.sqlite \
+  --output-db results/span_offline/entities/xrag_fictional_answer.sqlite
+.venv/bin/python run_evaluation.py --dataset nq --experiment fictional_answer \
+  --model xrag --side-channel span_offline --results-db results/span_offline/entities/xrag_fictional_answer.sqlite
+```
+
+For a single benchmark, pass `--dataset` and `--experiment` to the indexer. For an external collection, use `--jsonl passages.jsonl` with a `context` string per line. A query field is unnecessary. To change the budget, build the index with `--budget N` and pass `--side-channel-budget N` to both benchmark and evaluation. Multiple budgets can coexist in one file. Use `--index PATH` at build time and `--side-channel-index PATH` at inference to select a custom file.
+
+The runner does a read-only lookup by SHA-256 of the original UTF-8 passage and budget before chunking. Missing entries stop the run. Only indexing needs the encoder and the [trained head](lexical_side_channel/salience.safetensors). Retrieval, tokenization and decoder input still have a cost. See the [paired study and training instructions](results/span_offline/README.md).
+
+### One question-aware span
+
+`span_lsc` runs a frozen extractive QA reader on the question and passage. It appends a newline and `Evidence: <span>` to the question. The text is copied from the passage. The selector has no access to the gold answers, answer types, entity mappings or benchmark variants. It sees the question at inference time, so this channel must be computed per question even if several questions share the same compressed passage.
+
+The budget includes the label and separator. If the selected span does not fit, the original question goes to the decoder unchanged. In Mistral's `side-channel-only` mode, the raw span becomes the entire context. New results record the selected text and token cost. Evaluation reports mean and maximum costs.
+
+```bash
+.venv/bin/python run_benchmark.py --dataset nq --experiment fictional_answer \
+  --model pisco --side-channel span_lsc --side-channel-budget 14
+.venv/bin/python run_evaluation.py --dataset nq --experiment fictional_answer \
+  --model pisco --side-channel span_lsc --side-channel-budget 14
+```
+
+The first run downloads the pinned `deepset/deberta-v3-large-squad2` checkpoint. The reader runs before the answering model and exits to free GPU memory. The added-token budget measures decoder input only. See the [paired comparison](results/span_study/README.md) for costs, accuracy, the direct extraction baseline and reproduction steps.
 
 ## Examples
 
@@ -30,7 +75,7 @@ Run the full-text Mistral baseline on the original SQuAD entity-centric question
 
 ```bash
 .venv/bin/python run_benchmark.py \
-  --model mistral --dataset squad --experiment entity-centric-benchmark
+  --model mistral --dataset squad --experiment entity_centric_benchmark
 ```
 
 Run PISCO on NQ real-answer substitutions with a GLiNER entity list.
@@ -70,14 +115,14 @@ Run a closed-book benchmark with Mistral. Mistral receives the benchmark questio
 
 ```bash
 .venv/bin/python run_benchmark.py \
-  --model mistral --dataset nq --experiment entity-centric-benchmark --context-mode closed-book
+  --model mistral --dataset nq --experiment entity_centric_benchmark --context-mode closed-book
 .venv/bin/python run_evaluation.py \
-  --dataset nq --experiment entity-centric-benchmark --context-mode closed-book
+  --dataset nq --experiment entity_centric_benchmark --context-mode closed-book
 ```
 
 ## Results
 
-The runner writes to `results/<dataset>/<experiment>/no_side_channel/` or `results/<dataset>/<experiment>/side_channel/`. Side-channel filenames include the method and, for Lingua, the rate. The xRAG example writes `results/nq/fictional_all/side_channel/xrag_lingua_lsc_rate_0.33.sqlite`. Use `--output-db` to choose a different location. The runner creates a new file by default. To resume, rerun with the same configuration and add `--continue`. If the first run used `--output-db`, pass the same path again.
+The runner writes to `results/<dataset>/<experiment>/no_side_channel/` or `results/<dataset>/<experiment>/side_channel/`. Side-channel filenames include the method, plus the rate for Lingua or the budget for the span channel. The xRAG example writes `results/nq/fictional_all/side_channel/xrag_lingua_lsc_rate_0.33.sqlite`. Use `--output-db` to choose a different location. The runner creates a new file by default. To resume, rerun with the same configuration and add `--continue`. If the first run used `--output-db`, pass the same path again.
 
 ```bash
 .venv/bin/python run_benchmark.py \
@@ -109,13 +154,13 @@ Use `--limit N` to evaluate the first N saved rows in insertion order, per resul
 
 ### Entity-centric benchmark without QID enforcement
 
-Use `--experiment entity-centric-benchmark --qid-policy not-enforced` to select the corresponding `*_entity_benchmark_apple_not_enforced.sqlite` dataset. The default policy is `enforced`. The `not-enforced` policy adds `_qid_not_enforced` to the results filename.
+Use `--experiment entity_centric_benchmark --qid-policy not-enforced` to select the corresponding `*_entity_benchmark_apple_not_enforced.sqlite` dataset. The default policy is `enforced`. The `not-enforced` policy adds `_qid_not_enforced` to the results filename.
 
 ```bash
 .venv/bin/python run_benchmark.py \
-  --model pisco --dataset nq --experiment entity-centric-benchmark --qid-policy not-enforced
+  --model pisco --dataset nq --experiment entity_centric_benchmark --qid-policy not-enforced
 .venv/bin/python run_evaluation.py \
-  --model pisco --dataset nq --experiment entity-centric-benchmark --qid-policy not-enforced
+  --model pisco --dataset nq --experiment entity_centric_benchmark --qid-policy not-enforced
 ```
 
 The evaluator reports accuracy by answer type and splits person, organization, and location answers by QID availability.

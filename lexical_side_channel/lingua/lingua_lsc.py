@@ -11,15 +11,17 @@ class LinguaLSC(LexicalSideChannelMethod):
         if not 0 < rate <= 1:
             raise ValueError("Lingua retention rate must be greater than 0 and at most 1")
 
+        import torch
         from llmlingua import PromptCompressor
 
         self.rate = rate
         self.compressor = PromptCompressor(
             model_name="microsoft/llmlingua-2-xlm-roberta-large-meetingbank",
             use_llmlingua2=True,
+            device_map="cuda" if torch.cuda.is_available() else "cpu",
         )
 
-    def process(self, context: list[str]) -> str:
+    def process(self, context: list[str], question: str = "") -> str:
         context_text = "\n".join(context).strip()
         if not context_text:
             return ""
