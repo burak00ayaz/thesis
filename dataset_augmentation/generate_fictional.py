@@ -157,7 +157,7 @@ def main():
     parser.add_argument("--dataset", choices=("squad", "nq"), default="squad")
     parser.add_argument("--limit", type=int, default=3, help="Maximum number of new eligible triplets to process.")
     parser.add_argument("--model", default=MODEL)
-    parser.add_argument("--retry", type=int, default=1, help="Extra attempts per validation stage (default: 1).")
+    parser.add_argument("--retry", type=int, default=2, help="Extra attempts per validation stage (default: 2).")
     parser.add_argument("--input-db", type=Path, help="Validated QA benchmark SQLite database.")
     parser.add_argument("--output-db", type=Path, help="Combined mappings and validation SQLite output.")
     parser.add_argument(

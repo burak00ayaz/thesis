@@ -1,7 +1,7 @@
 import json
 
 # VALUE_TYPES tells the pipeline which mappings should skip Wikidata name checks.
-VALUE_TYPES = frozenset({"date", "time", "duration", "quantity", "percentage", "money", "ordinal"})
+VALUE_TYPES = frozenset({"date", "time", "year", "date range", "century", "duration", "quantity", "percentage", "money", "ordinal"})
 
 SYSTEM_PROMPT = """\
 You are a meticulous data-construction assistant for a scientific benchmark on reading comprehension. \
@@ -18,8 +18,8 @@ Assign one ID per entity and copy each alias exactly as it appears in the input.
 
 TASK
 Find every referent that is named in the passage or the questions: people, places, organisations, \
-nationalities and demonyms, dates, languages, works, products, events, laws, ships, species named as proper \
-nouns, and any other proper name. Numerical values apart from dates are handled separately, ignore them.
+nationalities and demonyms, languages, works, products, events, laws, ships, species named as proper \
+nouns, and any other proper name. Dates and numerical values are handled separately, ignore them.
 
 For each referent return:
 - "id": a unique ID within the triplet, such as "r1" or "r2".
@@ -52,12 +52,6 @@ capitalization and grammatical number.
 name or form that occurs in the passage or questions.
 5. The substitute must fit grammatically in place of the form. An article before the form stays in \
 the text, so do not start a substitute with an article unless the form itself starts with one.
-6. Subtract exactly 40 from every calendar year, including years in full dates, ranges, \
-and equivalent aliases across the triplet. For example, 1990 becomes 1950 and \
-May 5, 1990 becomes May 5, 1950. Preserve the month, day, and date format. \
-Keep elapsed durations such as "five years later" unchanged. \
-Update any related time expression whose value changes after the shift. \
-For example, if 1720 becomes 1680, change 18th century to 17th century wherever it refers to that same date.
 
 FICTIONAL POLICY
 6. Invent a name that does not refer to any real-world entity you know of and is not the name of a \

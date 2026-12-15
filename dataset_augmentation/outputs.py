@@ -119,7 +119,8 @@ def load_completed(db, dataset):
             ON answer_arm.ds = r.dataset AND answer_arm.question_id = r.question_id AND answer_arm.variant = 'imaginary'
         WHERE r.dataset = ?
             AND (r.status = 'rejected' OR (
-                r.status = 'accepted' AND full_arm.question_id IS NOT NULL AND answer_arm.question_id IS NOT NULL
+                r.status = 'accepted' AND full_arm.question_id IS NOT NULL
+                AND (r.answer_type IN ('DATE', 'NUMERIC') OR answer_arm.question_id IS NOT NULL)
             ))
     """, (dataset,))
     return {
@@ -182,6 +183,8 @@ def save_result(db, result, arms):
         """, row)
         if arms is not None:
             for arm, triplet in arms.items():
+                if arm == "fictional_answer" and result["answer_type"] in ("DATE", "NUMERIC"):
+                    continue
                 db.execute(f"""
                     INSERT OR REPLACE INTO {arm}.imaginary_substituted_benchmark (
                         ds, question_id, variant, ds_question, context, ds_answers, answer_type
