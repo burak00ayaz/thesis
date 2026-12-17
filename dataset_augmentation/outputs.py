@@ -30,8 +30,9 @@ def load_real_answer_entries(path):
         db.row_factory = sqlite3.Row
         entries = [dict(row) for row in db.execute("SELECT * FROM real_answer_benchmark ORDER BY rowid")]
     for entry in entries:
-        entry["ds_answers"] = json.loads(entry["ds_answers"])
-        entry["wikidata"] = json.loads(entry["wikidata"])
+        for field in ("ds_answers", "wikidata", "original_answers", "answer_alias_replacements", "alias_replacements"):
+            if field in entry:  # Older databases only have ds_answers and wikidata.
+                entry[field] = json.loads(entry[field])
     return entries
 
 

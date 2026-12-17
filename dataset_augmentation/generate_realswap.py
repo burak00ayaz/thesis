@@ -29,7 +29,6 @@ class SwapSource:
     question_id: str
     answer_type: str
     qid: str
-    canonical_name: str
     context: str
     question: str
     answers: list[str]
@@ -37,6 +36,27 @@ class SwapSource:
     question_spans: list[Span]
     answer_spans: list[list[Span]]
     aliases: set[str]
+
+
+def resolve_answer_mapping(entry, selected):
+    """Disambiguate mapped answer entities using only the benchmark QID's names."""
+    record = (entry.get("wikidata") or {}).get(entry["ent_qid"])
+    if not record:
+        raise ValueError("no Wikidata record for the answer QID")
+
+    def normalize(name):
+        return " ".join(name.split()).casefold()
+
+    names = {normalize(name) for name in (record.get("label"), *known_aliases(record)) if name}
+    matches = [
+        mapping for mapping in selected
+        if any(normalize(name) in names for name in (mapping["canonical_name"], *mapping["alias_replacements"]))
+    ]
+    if not matches:
+        raise ValueError("no mapped answer entity matches the answer QID")
+    if len(matches) > 1:
+        raise ValueError("multiple mapped answer entities match the answer QID")
+    return matches[0]
 
 
 def select_source(entry, mapping_row):
@@ -49,29 +69,40 @@ def select_source(entry, mapping_row):
         raise ValueError("saved mapping is for a different triplet")
     mappings = json.loads(mapping_row["entity_mappings"])
     answer_spans = [find_replacement_spans(answer, mappings) for answer in answers]
-    if not answer_spans or not all(answer_spans):
-        raise ValueError("a gold answer has no mapped entity")
+    if not any(answer_spans):
+        raise ValueError("no gold answer has a mapped entity")
     answer_aliases = {
         answer[start:end] for answer, spans in zip(answers, answer_spans) for start, end, _ in spans
     }
     selected = [mapping for mapping in mappings if answer_aliases.intersection(mapping["alias_replacements"])]
-    if len(selected) != 1:
-        raise ValueError("gold answers do not resolve to one entity")
-
-    target = selected[0]
+    if len(selected) == 1 and all(answer_spans):
+        target = selected[0]
+    else:
+        target = resolve_answer_mapping(entry, selected)
     target_aliases = target["alias_replacements"]
-    context_spans = [
-        span for span in find_replacement_spans(context, mappings) if context[span[0]:span[1]] in target_aliases
-    ]
+
+    def target_spans(text, spans):
+        return [span for span in spans if text[span[0]:span[1]] in target_aliases]
+
+    # Filter after resolving overlaps so nested names keep their original ownership.
+    retained = []
+    for answer, spans in zip(answers, answer_spans):
+        matched = target_spans(answer, spans)
+        if matched:
+            retained.append((answer, matched))
+    answers = [answer for answer, _ in retained]
+    answer_spans = [spans for _, spans in retained]
+    context_spans = target_spans(context, find_replacement_spans(context, mappings))
     if not context_spans:
+        print(f"Context: {context!r}", flush=True)
+        print(f"Answers: {answers!r}", flush=True)
         raise ValueError("the answer entity has no mapped occurrence in the context")
-    question_spans = [
-        span for span in find_replacement_spans(question, mappings) if question[span[0]:span[1]] in target_aliases
-    ]
-    aliases = answer_aliases | {context[start:end] for start, end, _ in context_spans}
+    question_spans = target_spans(question, find_replacement_spans(question, mappings))
+    aliases = answer_aliases.intersection(target_aliases)
+    aliases.update(context[start:end] for start, end, _ in context_spans)
     aliases.update(question[start:end] for start, end, _ in question_spans)
     return SwapSource(
-        entry["question_id"], entry["answer_type"], entry["ent_qid"], target["canonical_name"],
+        entry["question_id"], entry["answer_type"], entry["ent_qid"],
         context, question, answers, context_spans, question_spans, answer_spans, aliases,
     )
 
@@ -112,59 +143,8 @@ def known_aliases(record):
     return [alias for alias in record.get("aliases", ()) if isinstance(alias, str) and alias.strip()]
 
 
-def acronym(text):
-    letters = text.replace(".", "").replace(" ", "")
-    return len(letters) >= 2 and letters.isalpha() and letters.isupper()
-
-
-def person_name_part(label, aliases, part):
-    words = label.split()
-    if len(words) < 2:
-        return None
-    word = words[part]
-    if any(alias.casefold() == word.casefold() for alias in aliases):
-        return word
-    if len(words) == 2 and all(value.replace("-", "").isalpha() for value in words):
-        return word
-    return None
-
-
-def replacement_for_alias(alias, canonical_name, source_record, candidate, is_person):
-    label = candidate["label"]
-    source_label = source_record["label"]
-    candidate_aliases = known_aliases(candidate)
-    source_aliases = known_aliases(source_record)
-    folded = alias.casefold()
-    if folded in {canonical_name.casefold(), source_label.casefold()}:
-        replacement = label
-    elif acronym(alias) or any(acronym(form) and form.casefold() == folded for form in source_aliases):
-        choices = [form for form in (label, *candidate_aliases) if acronym(form)]
-        replacement = min(choices, key=lambda form: (("." in form) != ("." in alias), abs(len(form) - len(alias))),
-                          default=None)
-    elif is_person and len(canonical_name.split()) > 1 and folded == canonical_name.split()[-1].casefold():
-        replacement = person_name_part(label, candidate_aliases, -1)
-    elif is_person and len(canonical_name.split()) > 1 and folded == canonical_name.split()[0].casefold():
-        replacement = person_name_part(label, candidate_aliases, 0)
-    elif any(form.casefold() == folded for form in source_aliases):
-        if len(alias.split()) > 1:
-            replacement = label
-        else:
-            replacement = next(
-                (form for form in (label, *candidate_aliases) if len(form.split()) == 1 and not acronym(form)),
-                None,
-            )
-    else:
-        replacement = None
-
-    if replacement is not None and alias.islower():
-        return replacement.lower()
-    if replacement is not None and alias.isupper():
-        return replacement.upper()
-    return replacement
-
-
 def choose_swap(source, source_record, candidate_types, pools, counts, rng):
-    """Try more specific shared classes first and require a replacement for every used alias."""
+    """Prefer specific shared classes and use the exact candidate label for every alias."""
     seen = {source.qid}
     original_text = "\n".join((source.context, source.question, *source.answers))
     source_names = {source_record["label"].casefold(), *(alias.casefold() for alias in known_aliases(source_record))}
@@ -178,16 +158,10 @@ def choose_swap(source, source_record, candidate_types, pools, counts, rng):
             is_person = source.answer_type == "PERSON"
             if (HUMAN in candidate.get("entity_types", ())) != is_person:
                 continue
-            replacements = {
-                alias: replacement_for_alias(alias, source.canonical_name, source_record, candidate, is_person)
-                for alias in sorted(source.aliases)
-            }
-            forms = {candidate["label"], *replacements.values()}
-            if None in forms or any(
-                form.casefold() in source_names or re.search(alias_pattern(form), original_text, re.IGNORECASE)
-                for form in forms
-            ):
+            label = candidate["label"]
+            if label.casefold() in source_names or re.search(alias_pattern(label), original_text, re.IGNORECASE):
                 continue
+            replacements = dict.fromkeys(sorted(source.aliases), label)
             return qid, candidate, entity_type, replacements
     return None
 
@@ -199,6 +173,13 @@ def rewrite(text, spans, replacements):
 def make_row(dataset, source, swap, seed):
     qid, candidate, matched_type, replacements = swap
     answers = [rewrite(answer, spans, replacements) for answer, spans in zip(source.answers, source.answer_spans)]
+    # Keep the original retained answers in the same order as ds_answers.
+    answer_aliases = {
+        answer[start:end]
+        for answer, spans in zip(source.answers, source.answer_spans)
+        for start, end, _ in spans
+    }
+    answer_replacements = {alias: replacements[alias] for alias in sorted(answer_aliases)}
     metadata = {
         "label": candidate["label"],
         "entity_types": candidate["entity_types"],
@@ -211,6 +192,7 @@ def make_row(dataset, source, swap, seed):
         dataset, source.question_id, rewrite(source.question, source.question_spans, replacements),
         rewrite(source.context, source.context_spans, replacements), json.dumps(answers, ensure_ascii=False),
         source.answer_type, source.qid, qid, json.dumps(metadata, ensure_ascii=False),
+        json.dumps(source.answers, ensure_ascii=False), json.dumps(answer_replacements, ensure_ascii=False),
     )
 
 
@@ -231,10 +213,13 @@ def write_output(path, rows):
                     source_qid TEXT NOT NULL,
                     ent_qid TEXT NOT NULL,
                     wikidata TEXT NOT NULL,
+                    original_answers TEXT NOT NULL,
+                    answer_alias_replacements TEXT NOT NULL,
+                    alias_replacements TEXT GENERATED ALWAYS AS (json_extract(wikidata, '$.alias_replacements')) VIRTUAL,
                     PRIMARY KEY (ds, question_id)
                 )
             """)
-            db.executemany("INSERT INTO real_answer_benchmark VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", rows)
+            db.executemany("INSERT INTO real_answer_benchmark VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", rows)
         path.hardlink_to(staged)
 
 
@@ -282,6 +267,8 @@ def main():
             skipped[str(error)] += 1
 
     print(f"Resolved {len(sources)} rows to one answer entity. Looking up source QIDs.", flush=True)
+    print(f"Skipped {sum(skipped.values())} rows for reasons: {dict(skipped)}.", flush=True)
+    exit(0)
     source_records = load_source_entities(args.wikidata_dump, {source.qid for source in sources})
     typed_sources = []
     wanted_types = set()

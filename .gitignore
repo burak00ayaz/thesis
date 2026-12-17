@@ -8,3 +8,4 @@ todo.md
 corpus/questions/Granola/articles/data
 tf_idf/kilt21M.sqlite
 entity_benchmark/
+lexfaith_all_fictional/
