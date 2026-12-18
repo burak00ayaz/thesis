@@ -24,8 +24,9 @@ class BenchmarkExperiment(Enum):
     REAL_ANSWER = "real_answer"
 
 
-def parse_args(argv: list[str] | None = None, *, evaluation: bool = False):
-    parser = ArgumentParser(
+def parse_args(argv: list[str] | None = None, *, evaluation: bool = False,
+               parser: ArgumentParser | None = None):
+    parser = parser or ArgumentParser(
         description="Evaluate saved benchmark results." if evaluation else "Configure an entity benchmark run.",
         formatter_class=ArgumentDefaultsHelpFormatter,
     )
